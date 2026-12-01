@@ -128,6 +128,23 @@
     }
     .btn-brand:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(246, 183, 60, 0.45); filter: brightness(1.05); }
     .btn-brand:active { transform: translateY(0); }
+    /* ปุ่มรอง + ปุ่มดูคลิป + หน้าต่างการ์ดแชร์ */
+    .btn-soft { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1.5rem; border-radius: .75rem;
+      background: rgba(20, 8, 45, .75); border: 1.5px solid rgba(255, 205, 100, .55); color: #FFD9A0; font-weight: 600; font-size: .875rem; cursor: pointer; transition: transform .2s, filter .2s; }
+    .btn-soft:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    .cta-actions { display: flex; flex-direction: column; gap: .65rem; align-items: stretch; max-width: 26rem; margin: 0 auto; }
+    .watch-btn { justify-content: center; color: #fff; font-weight: 700; font-size: 1rem; padding: .9rem 1rem; text-decoration: none; }
+    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+    .cta-row > * { padding-left: .5rem; padding-right: .5rem; font-size: .85rem; white-space: nowrap; }
+    @media (max-width: 440px) { .cta-row { grid-template-columns: 1fr; } }
+    #cardModal { position: fixed; inset: 0; z-index: 60; background: rgba(8, 2, 22, .86); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    #cardModal.hidden { display: none; }
+    .card-sheet { background: #241048; border: 1.5px solid rgba(255, 205, 100, .6); border-radius: 1.5rem; padding: 1rem; width: 100%; max-width: 23rem; max-height: 94vh; overflow-y: auto; text-align: center; }
+    .card-sheet img { width: 100%; border-radius: 1rem; display: block; margin: 0 auto .75rem; max-height: 62vh; object-fit: contain; }
+    .card-hint { font-size: .75rem; color: rgba(237, 233, 254, .75); margin-bottom: .75rem; }
+    .card-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .5rem; }
+    .card-btns.one { grid-template-columns: 1fr; }
+    .card-close { background: none; border: none; color: rgba(237, 233, 254, .7); font-size: .85rem; padding: .5rem 1rem; cursor: pointer; }
 
     html body select, html body input[type="number"], html body input[type="text"] {
       background-color: #43198A;
@@ -346,11 +363,22 @@
         <p class="text-xs uppercase tracking-widest text-orangeMain font-semibold mb-1">MYSTIC ORANGE CAT • ดูดวงรายเดือน & ดวงปี</p>
         <h4 id="ctaHeading" class="font-serif text-lg sm:text-xl font-bold text-white mb-2"></h4>
         <p class="text-xs sm:text-sm text-violet-100/80 mb-5 max-w-md mx-auto">
-          คัดลอกผลลัพธ์ไปคอมเมนต์ใต้คลิปช่อง <span class="text-orangeSoft font-medium">แม่หมอส้มส้ม ดูดวงกับ AI</span> เพื่อรับพลังงานดี ๆ ประจำลัคนาของคุณได้เลยค่ะ
+          ดูคลิปคำทำนายต่อบน YouTube หรือสร้างรูปการ์ดไปแชร์ให้เพื่อนลองเช็กบ้าง แล้วคัดลอกผลไปคอมเมนต์ใต้คลิปช่อง <span class="text-orangeSoft font-medium">แม่หมอส้มส้ม ดูดวงกับ AI</span> เพื่อรับพลังงานดี ๆ ได้เลยค่ะ
         </p>
-        <button type="button" id="copyResultBtn" class="w-full sm:w-auto btn-brand font-semibold text-sm px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2 cursor-pointer">
-          <span>📋</span><span>คัดลอกผลลัคนาไปคอมเมนต์</span>
-        </button>
+        <div class="cta-actions">
+          <a id="watchVideoBtn" class="social-btn sb-yt watch-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            <span id="watchVideoText">ดูคลิปดวงบน YouTube</span>
+          </a>
+          <div class="cta-row">
+            <button type="button" id="shareCardBtn" class="btn-brand font-semibold py-3 rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>📸</span><span>สร้างรูปการ์ดไปแชร์</span>
+            </button>
+            <button type="button" id="copyResultBtn" class="btn-soft">
+              <span>📋</span><span>คัดลอกไปคอมเมนต์</span>
+            </button>
+          </div>
+        </div>
         <textarea id="copyBuffer" class="sr-only" aria-hidden="true" readonly></textarea>
       </div>
 
@@ -378,6 +406,18 @@
     </footer>
   </div>
 
+  <div id="cardModal" class="hidden" role="dialog" aria-modal="true" aria-label="รูปการ์ดลัคนาสำหรับแชร์">
+    <div class="card-sheet">
+      <img id="cardPreview" alt="รูปการ์ดผลลัคนาจากเว็บแม่หมอส้มส้ม">
+      <p class="card-hint">กดค้างที่รูปเพื่อบันทึก หรือกดปุ่มด้านล่าง แล้วนำไปลงสตอรี่ เฟซบุ๊ก หรือส่งให้เพื่อนได้เลยค่ะ</p>
+      <div id="cardBtns" class="card-btns">
+        <button type="button" id="cardShareBtn" class="btn-brand font-semibold py-3 rounded-xl cursor-pointer">📤 แชร์รูป</button>
+        <a id="cardSaveBtn" class="btn-soft" download="ลัคนาของฉัน-แม่หมอส้มส้ม.jpg" href="#">💾 บันทึกรูป</a>
+      </div>
+      <button type="button" id="cardCloseBtn" class="card-close">ปิด</button>
+    </div>
+  </div>
+
   <div id="toastMsg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
     <div class="bg-inkDeep text-orangeSoft border border-orangeMain px-5 py-2.5 rounded-full shadow-2xl text-sm font-medium flex items-center gap-2">
       <span>🐾</span><span id="toastText"></span>
@@ -393,6 +433,14 @@
       facebook: "https://www.facebook.com/profile.php?id=61596939114087",
       tiktok:   "https://www.tiktok.com/@a4306590"
     };
+
+    // ลิงก์คลิปคำทำนายของแต่ละลัคนา/ราศี — วางลิงก์คลิปหรือเพลย์ลิสต์ YouTube ได้เลย
+    // ช่องไหนว่างไว้ ปุ่มจะพาไปหน้า "วิดีโอทั้งหมด" ของช่องแทน
+    const LAGNA_VIDEOS = {
+      "เมษ": "", "พฤษภ": "", "เมถุน": "", "กรกฎ": "", "สิงห์": "", "กันย์": "",
+      "ตุลย์": "", "พิจิก": "", "ธนู": "", "มังกร": "", "กุมภ์": "", "มีน": ""
+    };
+    const SITE_URL_TEXT = "maemorsomsom.github.io";
 
     // =========================================================================
     // 1. GEOGRAPHY: 77 PROVINCES • 928 DISTRICTS/KHETS (built-in, works offline)
@@ -1302,6 +1350,23 @@
         $('ctaHeading').textContent = isUnknown ? `ชาวราศี${focus.name}! ไปเช็กคำทำนายของคุณกันต่อเลย` : `ชาวลัคนา${focus.name}! ไปเช็กคำทำนายของคุณกันต่อเลย`;
         $('copyBuffer').value = share;
 
+        // ปุ่มดูคลิปคำทำนายของลัคนา/ราศีนี้
+        const yt = (SOCIAL_LINKS.youtube || '').trim();
+        const vid = (LAGNA_VIDEOS[focus.name] || '').trim();
+        const watchBtn = $('watchVideoBtn');
+        if (vid.indexOf('http') === 0) {
+          watchBtn.href = vid;
+          $('watchVideoText').textContent = isUnknown ? `ดูคลิปดวงราศี${focus.name}` : `ดูคลิปดวงลัคนา${focus.name}`;
+          watchBtn.classList.remove('hidden');
+        } else if (yt.indexOf('http') === 0) {
+          watchBtn.href = yt.replace(/\/+$/, '') + '/videos';
+          $('watchVideoText').textContent = 'ดูคลิปดวงบน YouTube';
+          watchBtn.classList.remove('hidden');
+        } else {
+          watchBtn.classList.add('hidden');
+        }
+        window.__lagnaCard = { focus: focus, isUnknown: isUnknown, sunThai: res.siderealSun.sign, sunTrop: res.tropicalSun.sign };
+
         const ut = new Date(Date.UTC(yearCE, month - 1, day, hour - 7, minute));
         const pad = (n) => String(n).padStart(2, '0');
         const tech = $('astroTechDetails');
@@ -1337,6 +1402,183 @@
           showToast(ok ? "คัดลอกผลลัคนาเรียบร้อย! นำไปวางคอมเมนต์ใต้คลิปได้เลยค่ะ" : "คัดลอกอัตโนมัติไม่ได้ กรุณาลองใหม่อีกครั้งค่ะ");
         }
       });
+
+      // ---- Share card (รูปการ์ดไว้แชร์ลงสตอรี่ / เฟซบุ๊ก) ----
+      let cardBlob = null, cardUrl = '';
+      function loadImg(src) {
+        return new Promise((ok) => { if (!src) return ok(null); const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+      }
+      function rr(ctx, x, y, w, h, r) {
+        ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+      }
+      function thaiWrap(ctx, text, maxW) {
+        let parts;
+        if (window.Intl && Intl.Segmenter) parts = Array.from(new Intl.Segmenter('th', { granularity: 'word' }).segment(text), (p) => p.segment);
+        else parts = text.split(/(\s+)/);
+        const lines = []; let cur = '';
+        parts.forEach((p) => {
+          if (ctx.measureText(cur + p).width > maxW && cur.trim()) { lines.push(cur.trim()); cur = p.trimStart(); }
+          else cur += p;
+        });
+        if (cur.trim()) lines.push(cur.trim());
+        return lines;
+      }
+      function fitFont(ctx, text, weight, family, size, maxW) {
+        while (size > 20) { ctx.font = `${weight} ${size}px ${family}`; if (ctx.measureText(text).width <= maxW) break; size -= 4; }
+        return size;
+      }
+      async function drawCard(info) {
+        const W = 1080, H = 1920, c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        const SERIF = "'Noto Serif Thai', serif", SANS = "'Prompt', sans-serif";
+        try {
+          await Promise.all([
+            document.fonts.load(`700 100px 'Noto Serif Thai'`, 'ลัคนาราศี'),
+            document.fonts.load(`600 40px 'Prompt'`, 'ลัคนาของฉัน'),
+            document.fonts.load(`400 40px 'Prompt'`, 'ลัคนาของฉัน'),
+            document.fonts.load(`500 40px 'Prompt'`, 'ลัคนาของฉัน')
+          ]);
+        } catch (e) {}
+
+        // พื้นหลังม่วงไล่สี + แสง + ดาว
+        let g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#170833'); g.addColorStop(0.45, '#3a1475'); g.addColorStop(1, '#1b0a3c');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        [[540, 1000, 620, 'rgba(255,170,60,0.20)'], [120, 300, 420, 'rgba(160,90,255,0.30)'], [980, 1650, 460, 'rgba(160,90,255,0.25)']].forEach(([x, y, r, col]) => {
+          const rg = ctx.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+        });
+        let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+        for (let i = 0; i < 140; i++) {
+          const x = rnd() * W, y = rnd() * H, r = rnd() * 2.6 + 0.6;
+          ctx.fillStyle = `rgba(255,${200 + Math.floor(rnd() * 55)},${150 + Math.floor(rnd() * 80)},${0.35 + rnd() * 0.6})`;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = 'rgba(255,205,100,0.55)'; ctx.lineWidth = 3; rr(ctx, 30, 30, W - 60, H - 60, 44); ctx.stroke();
+
+        const f = info.focus;
+        const fy = H - 250;   // ตำแหน่งท้ายการ์ด (ชื่อเว็บ)
+        const title = info.isUnknown ? `ราศี${f.name}` : `ลัคนาราศี${f.name}`;
+        const ts = fitFont(ctx, title, 700, SERIF, 128, 940);
+        ctx.font = `400 40px ${SANS}`;
+        const sumLines = thaiWrap(ctx, f.summary, 900).slice(0, 3);
+        const traits = (f.traits || []).filter((t) => t.indexOf('ควรระวัง') !== 0).slice(0, 3);
+        ctx.font = `500 36px ${SANS}`;
+        const traitLines = traits.map((t) => thaiWrap(ctx, t, 790).slice(0, 2));
+        // ความสูงเนื้อหาใต้แบนเนอร์ (คำนวณก่อน เพื่อย่อแบนเนอร์ให้พอดี ไม่ทับท้ายการ์ด)
+        const contentH = 150 + 125 + ts * 0.85 + 40 + 140 + sumLines.length * 58 + 10 +
+          traitLines.reduce((a, l) => a + 40 + l.length * 50 + 18, 0);
+
+        // แบนเนอร์แม่หมอส้มส้ม
+        const hero = await loadImg(($('heroImg') || {}).src);
+        let y = 80;
+        if (hero) {
+          const ratio = hero.naturalHeight / hero.naturalWidth;
+          const maxBh = Math.max(220, (fy - 90) - contentH - y - 60);
+          const bw = Math.min(940, maxBh / ratio), bh = Math.round(bw * ratio), bx = (W - bw) / 2;
+          ctx.save(); rr(ctx, bx, y, bw, bh, 36); ctx.clip(); ctx.drawImage(hero, bx, y, bw, bh); ctx.restore();
+          ctx.strokeStyle = 'rgba(255,205,100,0.85)'; ctx.lineWidth = 4; rr(ctx, bx, y, bw, bh, 36); ctx.stroke();
+          y += bh + 60;
+        } else y = Math.max(120, (fy - 90) - contentH);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#FFD9A0'; ctx.font = `500 46px ${SANS}`;
+        ctx.fillText(info.isUnknown ? 'ราศีเกิดของฉัน (โหราศาสตร์ไทย) คือ' : 'ลัคนาของฉันคือ', W / 2, y + 30);
+
+        // วงกลมสัญลักษณ์ราศี
+        const cy = y + 150;
+        const cg = ctx.createRadialGradient(W / 2, cy - 20, 10, W / 2, cy, 96);
+        cg.addColorStop(0, '#4a1f8c'); cg.addColorStop(1, '#1c0b3f');
+        ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(W / 2, cy, 92, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#F6C063'; ctx.lineWidth = 5; ctx.stroke();
+        ctx.fillStyle = '#FFD27A'; ctx.font = `100px ${SERIF}`; ctx.textBaseline = 'middle';
+        ctx.fillText(f.symbol + '\uFE0E', W / 2, cy + 6);
+        ctx.textBaseline = 'alphabetic';
+
+        // ชื่อลัคนา/ราศี
+        ctx.font = `700 ${ts}px ${SERIF}`;
+        const ty = cy + 125 + ts * 0.85;
+        const tg = ctx.createLinearGradient(0, ty - ts, 0, ty);
+        tg.addColorStop(0, '#FFF6DC'); tg.addColorStop(0.5, '#FFD27A'); tg.addColorStop(1, '#F0A53A');
+        ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(30,10,4,0.9)'; ctx.lineWidth = 10; ctx.strokeText(title, W / 2, ty);
+        ctx.fillStyle = tg; ctx.fillText(title, W / 2, ty);
+
+        // ป้ายธาตุ
+        ctx.font = `500 38px ${SANS}`;
+        const el = f.element, ew = ctx.measureText(el).width + 70, ey = ty + 40;
+        ctx.fillStyle = 'rgba(20,8,45,0.8)'; rr(ctx, (W - ew) / 2, ey, ew, 68, 34); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,205,100,0.6)'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = '#FFD9A0'; ctx.fillText(el, W / 2, ey + 47);
+
+        // คำอธิบายสั้น
+        ctx.font = `400 40px ${SANS}`; ctx.fillStyle = '#F3EEFF';
+        let sy = ey + 140;
+        sumLines.forEach((ln) => { ctx.fillText(ln, W / 2, sy); sy += 58; });
+
+        // จุดเด่น 3 ข้อ
+        let by = sy + 10;
+        ctx.textAlign = 'left';
+        traitLines.forEach((lines) => {
+          const bh = 40 + lines.length * 50;
+          ctx.fillStyle = 'rgba(20,8,45,0.72)'; rr(ctx, 90, by, 900, bh, 26); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,205,100,0.3)'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = '#F6B73C'; ctx.font = `700 36px ${SANS}`; ctx.fillText('✦', 125, by + 58);
+          ctx.fillStyle = '#FFFFFF'; ctx.font = `500 36px ${SANS}`;
+          lines.forEach((ln, i) => ctx.fillText(ln, 180, by + 58 + i * 50));
+          by += bh + 18;
+        });
+        ctx.textAlign = 'center';
+
+        // ท้ายการ์ด: ชวนเช็กลัคนา + ชื่อเว็บ
+        ctx.strokeStyle = 'rgba(255,205,100,0.35)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(140, fy - 40); ctx.lineTo(W - 140, fy - 40); ctx.stroke();
+        ctx.fillStyle = '#E9DDFF'; ctx.font = `400 38px ${SANS}`;
+        ctx.fillText('เช็กลัคนาของคุณฟรีที่ 👇', W / 2, fy + 10);
+        ctx.font = `600 58px ${SANS}`; ctx.fillStyle = '#FFD27A';
+        ctx.fillText(SITE_URL_TEXT, W / 2, fy + 90);
+        ctx.font = `500 34px ${SANS}`; ctx.fillStyle = 'rgba(255,217,160,0.9)';
+        ctx.fillText('🐾 แม่หมอส้มส้ม ดูดวงกับ AI', W / 2, fy + 155);
+
+        return new Promise((ok) => c.toBlob((b) => ok(b), 'image/jpeg', 0.92));
+      }
+
+      $('shareCardBtn').addEventListener('click', async () => {
+        const info = window.__lagnaCard;
+        if (!info) return;
+        const btn = $('shareCardBtn'); btn.disabled = true;
+        showToast('กำลังสร้างรูปการ์ด รอสักครู่ค่ะ...');
+        try {
+          cardBlob = await drawCard(info);
+          if (!cardBlob) throw new Error('no blob');
+          if (cardUrl) URL.revokeObjectURL(cardUrl);
+          cardUrl = URL.createObjectURL(cardBlob);
+          const reader = new FileReader();
+          reader.onload = () => { $('cardPreview').src = reader.result; };
+          reader.readAsDataURL(cardBlob);
+          $('cardSaveBtn').href = cardUrl;
+          let canShareFile = false;
+          try {
+            const file = new File([cardBlob], 'ลัคนาของฉัน-แม่หมอส้มส้ม.jpg', { type: 'image/jpeg' });
+            canShareFile = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+          } catch (e) {}
+          $('cardShareBtn').classList.toggle('hidden', !canShareFile);
+          $('cardBtns').classList.toggle('one', !canShareFile);
+          $('toastMsg').classList.add('opacity-0');
+          $('cardModal').classList.remove('hidden');
+        } catch (e) {
+          showToast('สร้างรูปไม่สำเร็จ ลองกดใหม่อีกครั้งค่ะ');
+        } finally { btn.disabled = false; }
+      });
+      $('cardShareBtn').addEventListener('click', async () => {
+        if (!cardBlob) return;
+        try {
+          const file = new File([cardBlob], 'ลัคนาของฉัน-แม่หมอส้มส้ม.jpg', { type: 'image/jpeg' });
+          await navigator.share({ files: [file], text: `มาเช็กลัคนากับแม่หมอส้มส้มกัน 🔮 https://${SITE_URL_TEXT}` });
+        } catch (e) {}
+      });
+      $('cardCloseBtn').addEventListener('click', () => $('cardModal').classList.add('hidden'));
+      $('cardModal').addEventListener('click', (e) => { if (e.target === $('cardModal')) $('cardModal').classList.add('hidden'); });
 
       let toastTimer;
       function showToast(msg) {
