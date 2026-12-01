@@ -16,6 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- ฟอนต์สำหรับรูปการ์ดแชร์ (ชุดเดียวกับคลิปของช่อง) -->
+  <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Kanit:wght@400;500;600&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
   <style>
     html, body { min-height: 100%; }
     body { position: relative; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
@@ -1413,9 +1415,13 @@
         ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
       }
       function thaiWrap(ctx, text, maxW) {
-        let parts;
-        if (window.Intl && Intl.Segmenter) parts = Array.from(new Intl.Segmenter('th', { granularity: 'word' }).segment(text), (p) => p.segment);
-        else parts = text.split(/(\s+)/);
+        // ตัดบรรทัดตรงช่องว่างก่อน ถ้าวลีไหนยาวเกินค่อยตัดเป็นคำ
+        const seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+        let parts = [];
+        text.split(/(\s+)/).forEach((chunk) => {
+          if (seg && ctx.measureText(chunk).width > maxW) parts = parts.concat(Array.from(seg.segment(chunk), (p) => p.segment));
+          else parts.push(chunk);
+        });
         const lines = []; let cur = '';
         parts.forEach((p) => {
           if (ctx.measureText(cur + p).width > maxW && cur.trim()) { lines.push(cur.trim()); cur = p.trimStart(); }
@@ -1432,13 +1438,19 @@
         const W = 1080, H = 1920, c = document.createElement('canvas');
         c.width = W; c.height = H;
         const ctx = c.getContext('2d');
-        const SERIF = "'Noto Serif Thai', serif", SANS = "'Prompt', sans-serif";
+        const SERIF = "'Noto Serif Thai', serif";
+        const DISPLAY = "'Chonburi', 'Noto Serif Thai', serif";   // หัวข้อใหญ่
+        const SANS = "'Mitr', 'Prompt', sans-serif";              // เนื้อความ
+        const HEAD = "'Kanit', 'Prompt', sans-serif";             // ป้าย / ชื่อเว็บ
+        const sample = 'ลัคนาราศีของฉันคือ maemorsomsom';
         try {
           await Promise.all([
-            document.fonts.load(`700 100px 'Noto Serif Thai'`, 'ลัคนาราศี'),
-            document.fonts.load(`600 40px 'Prompt'`, 'ลัคนาของฉัน'),
-            document.fonts.load(`400 40px 'Prompt'`, 'ลัคนาของฉัน'),
-            document.fonts.load(`500 40px 'Prompt'`, 'ลัคนาของฉัน')
+            document.fonts.load(`400 100px 'Chonburi'`, sample),
+            document.fonts.load(`400 40px 'Mitr'`, sample),
+            document.fonts.load(`500 40px 'Mitr'`, sample),
+            document.fonts.load(`400 40px 'Kanit'`, sample),
+            document.fonts.load(`500 40px 'Kanit'`, sample),
+            document.fonts.load(`600 40px 'Kanit'`, sample)
           ]);
         } catch (e) {}
 
@@ -1461,7 +1473,7 @@
         const f = info.focus;
         const fy = H - 250;   // ตำแหน่งท้ายการ์ด (ชื่อเว็บ)
         const title = info.isUnknown ? `ราศี${f.name}` : `ลัคนาราศี${f.name}`;
-        const ts = fitFont(ctx, title, 700, SERIF, 128, 940);
+        const ts = fitFont(ctx, title, 400, DISPLAY, 124, 940);
         ctx.font = `400 40px ${SANS}`;
         const sumLines = thaiWrap(ctx, f.summary, 900).slice(0, 3);
         const traits = (f.traits || []).filter((t) => t.indexOf('ควรระวัง') !== 0).slice(0, 3);
@@ -1483,7 +1495,7 @@
           y += bh + 60;
         } else y = Math.max(120, (fy - 90) - contentH);
         ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = '#FFD9A0'; ctx.font = `500 46px ${SANS}`;
+        ctx.fillStyle = '#FFD9A0'; ctx.font = `500 48px ${HEAD}`;
         ctx.fillText(info.isUnknown ? 'ราศีเกิดของฉัน (โหราศาสตร์ไทย) คือ' : 'ลัคนาของฉันคือ', W / 2, y + 30);
 
         // วงกลมสัญลักษณ์ราศี
@@ -1497,7 +1509,7 @@
         ctx.textBaseline = 'alphabetic';
 
         // ชื่อลัคนา/ราศี
-        ctx.font = `700 ${ts}px ${SERIF}`;
+        ctx.font = `400 ${ts}px ${DISPLAY}`;
         const ty = cy + 125 + ts * 0.85;
         const tg = ctx.createLinearGradient(0, ty - ts, 0, ty);
         tg.addColorStop(0, '#FFF6DC'); tg.addColorStop(0.5, '#FFD27A'); tg.addColorStop(1, '#F0A53A');
@@ -1505,7 +1517,7 @@
         ctx.fillStyle = tg; ctx.fillText(title, W / 2, ty);
 
         // ป้ายธาตุ
-        ctx.font = `500 38px ${SANS}`;
+        ctx.font = `500 38px ${HEAD}`;
         const el = f.element, ew = ctx.measureText(el).width + 70, ey = ty + 40;
         ctx.fillStyle = 'rgba(20,8,45,0.8)'; rr(ctx, (W - ew) / 2, ey, ew, 68, 34); ctx.fill();
         ctx.strokeStyle = 'rgba(255,205,100,0.6)'; ctx.lineWidth = 2.5; ctx.stroke();
@@ -1533,11 +1545,11 @@
         // ท้ายการ์ด: ชวนเช็กลัคนา + ชื่อเว็บ
         ctx.strokeStyle = 'rgba(255,205,100,0.35)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(140, fy - 40); ctx.lineTo(W - 140, fy - 40); ctx.stroke();
-        ctx.fillStyle = '#E9DDFF'; ctx.font = `400 38px ${SANS}`;
+        ctx.fillStyle = '#E9DDFF'; ctx.font = `400 38px ${HEAD}`;
         ctx.fillText('เช็กลัคนาของคุณฟรีที่ 👇', W / 2, fy + 10);
-        ctx.font = `600 58px ${SANS}`; ctx.fillStyle = '#FFD27A';
+        ctx.font = `600 60px ${HEAD}`; ctx.fillStyle = '#FFD27A';
         ctx.fillText(SITE_URL_TEXT, W / 2, fy + 90);
-        ctx.font = `500 34px ${SANS}`; ctx.fillStyle = 'rgba(255,217,160,0.9)';
+        ctx.font = `500 34px ${HEAD}`; ctx.fillStyle = 'rgba(255,217,160,0.9)';
         ctx.fillText('🐾 แม่หมอส้มส้ม ดูดวงกับ AI', W / 2, fy + 155);
 
         return new Promise((ok) => c.toBlob((b) => ok(b), 'image/jpeg', 0.92));
