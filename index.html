@@ -75,6 +75,13 @@
       font-weight: 600; font-size: .875rem; transition: transform .2s, box-shadow .2s, filter .2s; color: #fff; }
     .social-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
     .social-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+    /* การ์ดติดตามด้านบน: บนมือถือเรียงปุ่ม 3 ปุ่มในแถวเดียว ให้กินที่น้อย */
+    @media (max-width: 639px) {
+      #socialLinksTop { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+      #socialLinksTop .social-btn { flex-direction: column; gap: .3rem; padding: .6rem .3rem; text-align: center; font-size: .8rem; }
+      #socialLinksTop .social-btn > span { text-align: center !important; align-items: center; }
+      #socialLinksTop .social-btn > span > span:last-child { font-size: 10px; }
+    }
     .sb-yt { background: linear-gradient(135deg,#FF3B3B,#C4001A); box-shadow: 0 6px 18px -6px rgba(255,0,0,.55); }
     .sb-fb { background: linear-gradient(135deg,#3B8CFF,#1559D6); box-shadow: 0 6px 18px -6px rgba(24,119,242,.55); }
     .sb-tt { background: linear-gradient(135deg,#1A1A1A,#000); box-shadow: 0 6px 18px -6px rgba(37,244,238,.45), inset 0 0 0 1px rgba(255,255,255,.15); }
@@ -979,6 +986,16 @@
         socialWrap.appendChild(a);
       });
       if (!socialWrap.children.length) $('socialSection').classList.add('hidden');
+      // แสดงการ์ดติดตามช่องไว้ด้านบนด้วย (ก่อนฟอร์มคำนวณ)
+      (function () {
+        const src = $('socialSection'), form = document.querySelector('main');
+        if (!src || !form || !socialWrap.children.length) return;
+        const top = src.cloneNode(true);
+        top.id = 'socialSectionTop';
+        top.classList.remove('mt-8'); top.classList.add('mb-6');
+        const links = top.querySelector('#socialLinks'); if (links) links.id = 'socialLinksTop';
+        form.parentNode.insertBefore(top, form);
+      })();
 
       $('districtTotal').textContent = THAI_PROVINCES.reduce((s, p) => s + p.districts.length, 0);
 
@@ -1156,10 +1173,18 @@
         animateNumber($('statCalcs'), shownStats.calcs, s.calcs);
         shownStats.views = s.views; shownStats.people = s.people; shownStats.calcs = s.calcs;
       }
+      // นอก Apps Script (เช่น GitHub Pages) ส่งสถิติไปที่ Apps Script ผ่านลิงก์ API แทน
+      const STATS_API = 'https://script.google.com/macros/s/AKfycbx7bJCUm_MDTfjU2s2FdXw2in__JkE3Ig4EfrR4Ux3I_F0DsbENXo3o7T8mq_qgac6q/exec';
       function sendStat(fnName, arg) {
         try {
           if (window.google && google.script && google.script.run) {
             google.script.run.withSuccessHandler(renderStats).withFailureHandler(function () {})[fnName](arg);
+          } else if (window.fetch) {
+            const url = STATS_API + '?api=' + encodeURIComponent(fnName) + '&arg=' + encodeURIComponent(JSON.stringify(arg === undefined ? null : arg));
+            fetch(url, { credentials: 'omit', redirect: 'follow' })
+              .then(function (r) { return r.json(); })
+              .then(renderStats)
+              .catch(function () {});
           }
         } catch (err) {}
       }
