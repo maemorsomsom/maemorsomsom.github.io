@@ -146,6 +146,13 @@
     .card-hint { font-size: .75rem; color: rgba(237, 233, 254, .75); margin-bottom: .75rem; }
     .card-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .5rem; }
     .card-btns.one { grid-template-columns: 1fr; }
+    .fc-row { display: flex; gap: .75rem; align-items: flex-start; background: rgba(20, 8, 45, .6); border: 1px solid rgba(255, 168, 60, .15); border-radius: .85rem; padding: .8rem .9rem; }
+    .fc-ico { font-size: 1.25rem; line-height: 1.4; flex-shrink: 0; }
+    .fc-lbl { display: block; color: #FFD9A0; font-weight: 600; font-size: .85rem; margin-bottom: .1rem; }
+    .fc-txt { color: #F5F3FF; font-size: .875rem; line-height: 1.6; }
+    .fc-cta { display: block; margin-top: 1rem; text-align: center; color: #FFD27A; font-weight: 600; font-size: .9rem; text-decoration: none; padding: .7rem .9rem; border-radius: .85rem; border: 1.5px dashed rgba(255, 205, 100, .5); background: rgba(255, 168, 60, .08); }
+    .fc-cta:hover { background: rgba(255, 168, 60, .16); }
+    .fc-note { margin-top: .75rem; text-align: center; font-size: .7rem; color: rgba(221, 214, 254, .55); }
     .card-close { background: none; border: none; color: rgba(237, 233, 254, .7); font-size: .85rem; padding: .5rem 1rem; cursor: pointer; }
 
     html body select, html body input[type="number"], html body input[type="text"] {
@@ -361,6 +368,20 @@
         <ul id="traitBullets" class="space-y-2.5 text-sm text-violet-50"></ul>
       </div>
 
+      <div id="forecastCard" class="bg-inkCard/90 rounded-3xl p-6 sm:p-7 brand-border shadow-lg">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="text-xl">🔮</span>
+          <h3 id="forecastHeading" class="font-serif text-lg sm:text-xl font-bold text-orangeSoft"></h3>
+        </div>
+        <div class="space-y-2.5">
+          <div class="fc-row"><span class="fc-ico">💗</span><div><span class="fc-lbl">ความรัก</span><span id="fcLove" class="fc-txt"></span></div></div>
+          <div class="fc-row"><span class="fc-ico">💼</span><div><span class="fc-lbl">การงาน</span><span id="fcWork" class="fc-txt"></span></div></div>
+          <div class="fc-row"><span class="fc-ico">💰</span><div><span class="fc-lbl">การเงิน</span><span id="fcMoney" class="fc-txt"></span></div></div>
+        </div>
+        <a id="forecastCta" class="fc-cta hidden" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <p class="fc-note">คำทำนายตามลักษณะประจำลัคนา เพื่อเป็นแนวทางและความบันเทิง ไม่ใช่คำแนะนำด้านการเงินหรือการลงทุน</p>
+      </div>
+
       <div class="bg-gradient-to-r from-inkCard via-inkLight/80 to-inkCard rounded-3xl p-6 brand-border text-center shadow-lg">
         <p class="text-xs uppercase tracking-widest text-orangeMain font-semibold mb-1">MYSTIC ORANGE CAT • ดูดวงรายเดือน & ดวงปี</p>
         <h4 id="ctaHeading" class="font-serif text-lg sm:text-xl font-bold text-white mb-2"></h4>
@@ -443,6 +464,58 @@
       "ตุลย์": "", "พิจิก": "", "ธนู": "", "มังกร": "", "กุมภ์": "", "มีน": ""
     };
     const SITE_URL_TEXT = "maemorsomsom.github.io";
+
+    // แนวโน้มดวงความรัก การงาน การเงิน ตามลักษณะประจำลัคนา/ราศี (แก้ข้อความได้ตรงนี้)
+    const LAGNA_FORECAST = {
+      "เมษ": {
+        love: "รักแบบตรงไปตรงมา ชอบใครแสดงออกชัดเจน ความรักจะไปได้สวยถ้าเพิ่มความอ่อนโยนและฟังอีกฝ่ายให้มากขึ้น",
+        work: "เหมาะกับงานที่ได้ริเริ่มและนำทีม ทำงานเร็วทันใจ แต่ควรวางแผนให้รอบคอบก่อนลงมือ",
+        money: "หาเงินเก่งแต่ใช้ไวพอกัน ควรกันเงินเก็บไว้ก่อนใช้ และไม่ตัดสินใจเรื่องเงินตอนอารมณ์ร้อน" },
+      "พฤษภ": {
+        love: "รักมั่นคง ค่อยเป็นค่อยไป เมื่อรักแล้วดูแลดีมาก ลองเปิดใจรับความเปลี่ยนแปลงใหม่ ๆ ในความสัมพันธ์บ้าง",
+        work: "ความอดทนและความละเอียดคือจุดแข็ง ค่อย ๆ สะสมผลงานจนประสบความสำเร็จแบบยั่งยืน",
+        money: "มีสายสัมพันธ์ดีกับเงิน เก็บออมเก่ง ระวังใช้จ่ายกับของสวยงามและของกินอร่อยเกินงบ" },
+      "เมถุน": {
+        love: "ชอบคนคุยสนุก มีเรื่องคุยไม่หมด ความรักจะดีเมื่อสื่อสารกันตรง ๆ และให้เวลากันสม่ำเสมอ",
+        work: "เด่นงานสื่อสาร ขาย สอน และทำคอนเทนต์ ทำได้หลายอย่างพร้อมกัน แต่ควรโฟกัสงานหลักให้ชัด",
+        money: "รายได้มาได้หลายทาง แต่รายจ่ายจุกจิกก็เยอะ ลองจดรายรับรายจ่ายจะเห็นเงินเหลือมากขึ้น" },
+      "กรกฎ": {
+        love: "รักลึกซึ้ง ดูแลคนรักเหมือนคนในครอบครัว ควรบอกความรู้สึกตรง ๆ แทนการเก็บไว้คนเดียว",
+        work: "เหมาะกับงานที่ได้ดูแลผู้คน งานบริการ และทีมที่อบอุ่น เพื่อนร่วมงานมักไว้ใจ",
+        money: "ระมัดระวังเรื่องเงิน ชอบเก็บไว้เพื่อความมั่นคง ระวังใช้จ่ายเพื่อคนอื่นจนตัวเองลำบาก" },
+      "สิงห์": {
+        love: "รักใครทุ่มเทและให้เกียรติคนรักเต็มที่ ความรักจะราบรื่นขึ้นถ้าลดทิฐิเวลามีปากเสียงกัน",
+        work: "โดดเด่นในงานที่ได้เป็นหน้าเป็นตาและเป็นผู้นำ ผู้ใหญ่มักมองเห็นความสามารถ",
+        money: "ใจกว้าง ชอบใช้เงินเพื่อภาพลักษณ์และคนรอบตัว ตั้งงบให้ชัดแล้วจะมีเงินเหลือเก็บมากขึ้น" },
+      "กันย์": {
+        love: "แสดงความรักผ่านการดูแลเล็ก ๆ น้อย ๆ ที่จริงใจ ลองลดความคาดหวังความสมบูรณ์แบบจากคนรักลงบ้าง",
+        work: "งานที่ต้องการความแม่นยำ ระบบ และข้อมูลคือที่ทางของคุณ หัวหน้ามักไว้วางใจให้ดูแลงานสำคัญ",
+        money: "วางแผนการเงินเก่ง ใช้จ่ายมีเหตุผล ระวังกังวลเรื่องเงินมากเกินไปจนไม่กล้าให้รางวัลตัวเอง" },
+      "ตุลย์": {
+        love: "มีเสน่ห์ คนรอบข้างชอบเข้าหา ความรักที่ดีต้องสมดุลทั้งสองฝ่าย และควรกล้าตัดสินใจในความสัมพันธ์",
+        work: "เด่นเรื่องประสานงาน เจรจา และงานด้านศิลปะความงาม ทำงานร่วมกับคนอื่นได้ดีเยี่ยม",
+        money: "รายได้ดีจากคอนเนกชันและเพื่อนฝูง ระวังใช้เงินกับความสวยงามและการเข้าสังคมเกินตัว" },
+      "พิจิก": {
+        love: "รักจริงจังและซื่อสัตย์มาก ความรักจะมั่นคงขึ้นเมื่อลดความหึงหวงและไว้ใจกันให้มากขึ้น",
+        work: "เหมาะกับงานเชิงลึก วิจัย วิเคราะห์ และงานที่ต้องเก็บความลับ มุ่งมั่นทำจนสำเร็จ",
+        money: "บริหารเงินแบบเงียบ ๆ แต่ได้ผล มักมีเงินเก็บที่คนอื่นไม่รู้ ระวังการตัดสินใจเพราะอารมณ์" },
+      "ธนู": {
+        love: "ชอบความรักที่อิสระ สนุก และได้เปิดโลกไปด้วยกัน ใส่ใจคำสัญญาเล็ก ๆ จะทำให้คนรักมั่นใจขึ้น",
+        work: "เด่นงานที่ได้เดินทาง เรียนรู้ และสอนคน มองภาพใหญ่เก่ง เหมาะกับงานที่ติดต่อต่างประเทศ",
+        money: "โชคเรื่องเงินมาเป็นช่วง ๆ ใจกว้าง ชอบใช้เงินกับประสบการณ์ ควรมีเงินสำรองไว้เสมอ" },
+      "มังกร": {
+        love: "รักแบบจริงจังและรับผิดชอบ อาจไม่หวานแต่มั่นคง อย่าลืมแบ่งเวลาให้ความรักท่ามกลางงานที่ยุ่ง",
+        work: "ขยันและมีเป้าหมายชัด ไต่เต้าได้ไกล เหมาะกับงานบริหารและงานที่ต้องรับผิดชอบสูง",
+        money: "สร้างฐานะได้มั่นคงในระยะยาว วางแผนเก่ง ระวังทำงานหนักจนลืมให้รางวัลตัวเอง" },
+      "กุมภ์": {
+        love: "ชอบความรักแบบเพื่อนสนิทที่เข้าใจกัน ต้องการพื้นที่ส่วนตัว ลองแสดงความรู้สึกให้คนรักรู้บ่อยขึ้น",
+        work: "ความคิดสร้างสรรค์แปลกใหม่คือจุดเด่น เหมาะกับงานเทคโนโลยี นวัตกรรม และงานเพื่อสังคม",
+        money: "มีไอเดียหาเงินแบบใหม่ ๆ เสมอ ระวังรายจ่ายที่ไม่คาดคิด จัดการเงินให้เป็นระบบจะมั่นคงขึ้น" },
+      "มีน": {
+        love: "โรแมนติกและเข้าใจความรู้สึกคนอื่นได้ดี ระวังให้มากจนลืมดูแลหัวใจตัวเอง",
+        work: "เด่นงานศิลปะ ดนตรี งานที่ใช้จินตนาการ และงานที่ได้ช่วยเหลือผู้คน",
+        money: "ใจดีจนเงินไหลออกง่าย ลองแยกเงินเก็บไว้คนละส่วนและเก็บเป็นประจำ จะเห็นเงินงอกเงย" }
+    };
 
     // =========================================================================
     // 1. GEOGRAPHY: 77 PROVINCES • 928 DISTRICTS/KHETS (built-in, works offline)
@@ -1367,6 +1440,26 @@
         } else {
           watchBtn.classList.add('hidden');
         }
+        // แนวโน้มดวงความรัก การงาน การเงิน + ประโยคชวนไปดูคลิป
+        const fc = LAGNA_FORECAST[focus.name];
+        if (fc) {
+          $('forecastCard').classList.remove('hidden');
+          $('forecastHeading').textContent = isUnknown ? `แนวโน้มดวงชาวราศี${focus.name}` : `แนวโน้มดวงชาวลัคนา${focus.name}`;
+          $('fcLove').textContent = fc.love;
+          $('fcWork').textContent = fc.work;
+          $('fcMoney').textContent = fc.money;
+        } else {
+          $('forecastCard').classList.add('hidden');
+        }
+        const fcCta = $('forecastCta');
+        if (!watchBtn.classList.contains('hidden')) {
+          fcCta.href = watchBtn.href;
+          fcCta.textContent = `▶ อยากรู้ดวง${isUnknown ? 'ราศี' : 'ลัคนา'}${focus.name}แบบเต็ม ๆ ไปดูคลิปของแม่หมอได้เลย`;
+          fcCta.classList.remove('hidden');
+        } else {
+          fcCta.classList.add('hidden');
+        }
+
         window.__lagnaCard = { focus: focus, isUnknown: isUnknown, sunThai: res.siderealSun.sign, sunTrop: res.tropicalSun.sign };
 
         const ut = new Date(Date.UTC(yearCE, month - 1, day, hour - 7, minute));
