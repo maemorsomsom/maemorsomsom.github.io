@@ -192,6 +192,23 @@
     .en-check { display:inline-flex; align-items:center; gap:.5rem; margin-top:.55rem; font-size:.78rem; color:rgba(233,221,255,.8); cursor:pointer; }
     .en-compare { margin-top:1.25rem; padding:.9rem 1rem; border-radius:1rem; background:rgba(246,183,60,.09); border:1px dashed rgba(246,192,99,.5); color:#FFF1DA; font-size:.88rem; line-height:1.6; text-align:left; }
     .en-compare b { color:#FFD27A; }
+
+    /* ===== วอลเปเปอร์สีประจำวันเกิด (ลิงก์ไปหน้า /wallpaper/) ===== */
+    .wp-promo { display:flex; align-items:center; gap:.9rem; margin:0 0 1.5rem; padding:.85rem 1rem; border-radius:1.25rem; text-decoration:none;
+      background:linear-gradient(135deg, rgba(246,183,60,.18), rgba(120,60,200,.25)); border:1.5px solid rgba(246,192,99,.6); box-shadow:0 6px 24px rgba(246,183,60,.15); }
+    .wp-promo:hover { filter:brightness(1.08); }
+    .wp-thumbs { display:flex; flex-shrink:0; }
+    .wp-thumbs img { width:30px; height:53px; object-fit:cover; border-radius:6px; border:1.5px solid #F6C063; margin-left:-12px; box-shadow:0 2px 6px rgba(0,0,0,.4); background:#2a1450; }
+    .wp-thumbs img:first-child { margin-left:0; }
+    .wp-promo .wp-t1 { display:block; color:#FFD27A; font-weight:600; font-size:.98rem; line-height:1.35; }
+    .wp-promo .wp-t2 { display:block; color:rgba(243,238,255,.85); font-size:.78rem; margin-top:.15rem; }
+    .wp-promo .wp-go { margin-left:auto; flex-shrink:0; color:#2a1400; background:linear-gradient(180deg,#FFD9A0,#F6B73C); border-radius:.7rem; padding:.45rem .7rem; font-size:.8rem; font-weight:600; }
+    .wp-result { display:flex; align-items:center; gap:1rem; padding:1.1rem 1.2rem; border-radius:1.5rem; text-decoration:none;
+      background:linear-gradient(135deg, rgba(246,183,60,.16), rgba(40,16,80,.9)); border:1.5px solid rgba(246,192,99,.55); }
+    .wp-result img { width:64px; height:114px; object-fit:cover; border-radius:10px; border:2px solid #F6C063; flex-shrink:0; }
+    .wp-result .wp-t1 { display:block; color:#FFD27A; font-weight:600; font-size:1rem; line-height:1.4; }
+    .wp-result .wp-t2 { display:block; color:rgba(243,238,255,.85); font-size:.8rem; margin-top:.25rem; line-height:1.5; }
+    .wp-result .wp-go { display:inline-block; margin-top:.55rem; color:#2a1400; background:linear-gradient(180deg,#FFD9A0,#F6B73C); border-radius:.7rem; padding:.45rem .9rem; font-size:.85rem; font-weight:600; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-orangeMain selection:text-inkDeep">
@@ -232,6 +249,14 @@
         <div class="stat-chip"><span class="stat-ico">🔮</span><span class="stat-num" id="statCalcs">0</span><span class="stat-lbl">ครั้งที่คำนวณ</span></div>
       </div>
     </header>
+
+    <a id="wpPromo" class="wp-promo" href="/wallpaper/">
+      <span class="wp-thumbs" aria-hidden="true">
+        <img src="/wallpaper/img/sun_thumb.jpg" alt="" loading="lazy"><img src="/wallpaper/img/mon_thumb.jpg" alt="" loading="lazy"><img src="/wallpaper/img/tue_thumb.jpg" alt="" loading="lazy"><img src="/wallpaper/img/wed_thumb.jpg" alt="" loading="lazy">
+      </span>
+      <span><span class="wp-t1">🎁 แจกฟรี! วอลเปเปอร์สีประจำวันเกิด</span><span class="wp-t2">แม่หมอแมวส้มครบ 7 วัน ขนาดพอดีจอมือถือ</span></span>
+      <span class="wp-go">รับเลย</span>
+    </a>
 
     <!-- Input Card -->
     <main class="bg-inkCard/85 rounded-3xl p-5 sm:p-8 brand-border brand-glow mb-6">
@@ -417,6 +442,11 @@
         <p class="fc-note">คำทำนายตามลักษณะประจำลัคนา เพื่อเป็นแนวทางและความบันเทิง ไม่ใช่คำแนะนำด้านการเงินหรือการลงทุน</p>
       </div>
 
+
+      <a id="wpResult" class="wp-result hidden" href="/wallpaper/">
+        <img id="wpResultImg" src="" alt="วอลเปเปอร์สีประจำวันเกิด" loading="lazy">
+        <span><span id="wpResultT1" class="wp-t1"></span><span id="wpResultT2" class="wp-t2"></span><span class="wp-go">⬇ รับวอลเปเปอร์ฟรี</span></span>
+      </a>
       <div class="bg-gradient-to-r from-inkCard via-inkLight/80 to-inkCard rounded-3xl p-6 brand-border text-center shadow-lg">
         <p class="text-xs uppercase tracking-widest text-orangeMain font-semibold mb-1">MYSTIC ORANGE CAT • ดูดวงรายเดือน & ดวงปี</p>
         <h4 id="ctaHeading" class="font-serif text-lg sm:text-xl font-bold text-white mb-2"></h4>
@@ -1240,6 +1270,7 @@
       $('coordDisplay').textContent = 'Coordinates: -';
       ['thPlaceBar', 'thPlaceGrid', 'thHospitalWrap', 'customHospitalBox', 'customCoordBox'].forEach((id) => { const el = $(id); if (el) el.classList.add('hidden'); });
       $('enPlaceBox').classList.remove('hidden');
+      const wpp = $('wpPromo'); if (wpp) wpp.classList.add('hidden');
       const sb = document.querySelector('#astroForm button[type="submit"] span:last-child'); if (sb) sb.textContent = 'Find my Thai Rising sign';
       // results
       setT('#cuspAlertBox p.font-semibold', 'Heads-up: your Rising sign is close to the border of two signs');
@@ -1806,6 +1837,19 @@
           `• สถานที่เกิด: ${loc.shortLabel} (${loc.lat.toFixed(4)}°N, ${loc.lon.toFixed(4)}°E)`
         ].forEach(line => { const d = document.createElement('div'); d.textContent = line; tech.appendChild(d); });
 
+        // วอลเปเปอร์สีประจำวันเกิด (เฉพาะโหมดไทย)
+        if (!EN) {
+          const WD = [['sun', 'อาทิตย์', 'สีแดง'], ['mon', 'จันทร์', 'สีเหลือง'], ['tue', 'อังคาร', 'สีชมพู'], ['wed', 'พุธ', 'สีเขียว'],
+                      ['thu', 'พฤหัสบดี', 'สีส้ม'], ['fri', 'ศุกร์', 'สีฟ้า'], ['sat', 'เสาร์', 'สีม่วง']];
+          const wd = WD[new Date(yearCE, month - 1, day).getDay()];
+          $('wpResult').href = `/wallpaper/#${wd[0]}`;
+          $('wpResultImg').src = `/wallpaper/img/${wd[0]}_thumb.jpg`;
+          $('wpResultT1').textContent = `คุณเกิดวัน${wd[1]} รับวอลเปเปอร์${wd[2]}ประจำวันเกิดฟรี!`;
+          $('wpResultT2').textContent = (!isUnknown && hour < 6)
+            ? `แม่หมอแมวส้มในชุด${wd[2]} พอดีจอมือถือ • คนเกิดก่อน 6 โมงเช้า ตามโหราศาสตร์ไทยอาจนับเป็นวันก่อนหน้า เลือกวันที่ตรงกับที่คุณใช้ได้เลยค่ะ`
+            : `แม่หมอแมวส้มในชุด${wd[2]} พอดีจอมือถือ ตั้งเป็นหน้าจอเพื่อเป็นกำลังใจทุกวัน`;
+          $('wpResult').classList.remove('hidden');
+        }
         if (EN) renderEnglish(res, isUnknown, loc, day, month, yearCE, hour, minute, utcOff, ut);
         sendStat('logCalc', (EN ? '[EN] ' : '') + (isUnknown ? `ราศี${focus.name} (ไม่ทราบเวลาเกิด)` : `ลัคนา${focus.name}`));
 
