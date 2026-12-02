@@ -175,6 +175,23 @@
 
     @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     .animate-reveal { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* ===== EN mode / language switch ===== */
+    .lang-row { display:flex; justify-content:flex-end; margin-bottom:.75rem; }
+    .lang-switch { display:inline-flex; gap:2px; padding:3px; border-radius:999px; background:rgba(20,8,45,.85); border:1px solid rgba(246,192,99,.45); }
+    .lang-switch a { padding:.3rem .85rem; border-radius:999px; font-size:.8rem; color:#f3e6ff; text-decoration:none; font-weight:500; }
+    .lang-switch a.on { background:linear-gradient(180deg,#FFD9A0,#F6B73C); color:#2a1400; font-weight:600; }
+    .city-results { margin-top:.35rem; border-radius:.9rem; overflow:hidden; border:1px solid rgba(246,192,99,.35); background:rgba(20,8,45,.95); }
+    .city-results button { display:block; width:100%; text-align:left; padding:.6rem .85rem; font-size:.85rem; color:#f3eeff; background:transparent; border:0; border-bottom:1px solid rgba(255,255,255,.06); cursor:pointer; }
+    .city-results button:hover, .city-results button:focus { background:rgba(246,183,60,.15); outline:none; }
+    .city-results button small { display:block; font-size:.7rem; color:rgba(233,221,255,.6); }
+    .city-results .cr-msg { padding:.6rem .85rem; font-size:.8rem; color:rgba(255,217,160,.9); }
+    .en-manual { margin-top:.5rem; padding:.85rem; border-radius:1rem; background:rgba(14,6,32,.9); border:1px solid rgba(246,192,99,.35); }
+    .en-manual .row2 { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-bottom:.6rem; }
+    .en-manual label { display:block; font-size:.7rem; color:rgba(233,221,255,.8); margin-bottom:.25rem; }
+    .en-check { display:inline-flex; align-items:center; gap:.5rem; margin-top:.55rem; font-size:.78rem; color:rgba(233,221,255,.8); cursor:pointer; }
+    .en-compare { margin-top:1.25rem; padding:.9rem 1rem; border-radius:1rem; background:rgba(246,183,60,.09); border:1px dashed rgba(246,192,99,.5); color:#FFF1DA; font-size:.88rem; line-height:1.6; text-align:left; }
+    .en-compare b { color:#FFD27A; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-orangeMain selection:text-inkDeep">
@@ -191,6 +208,8 @@
   <div class="relative z-10 w-full max-w-2xl mx-auto px-4 py-8 sm:py-12">
 
     <!-- Header Branding -->
+    <div class="lang-row"><div class="lang-switch" role="group" aria-label="Language"><a href="?lang=th" data-lang="th" lang="th">ไทย</a><a href="?lang=en" data-lang="en" lang="en">English</a></div></div>
+
     <header class="text-center mb-8">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-inkCard/90 brand-border text-xs sm:text-sm text-orangeSoft mb-4 shadow-md">
         <span>🐾</span>
@@ -256,12 +275,12 @@
             <span id="coordDisplay" class="text-[11px] sm:text-xs text-violet-200/60">พิกัด: -</span>
           </div>
 
-          <div class="mb-2.5 flex items-center justify-between text-[11px] text-violet-100/80 bg-inkDeep/70 px-3 py-1.5 rounded-xl border border-orangeMain/20">
+          <div id="thPlaceBar" class="mb-2.5 flex items-center justify-between text-[11px] text-violet-100/80 bg-inkDeep/70 px-3 py-1.5 rounded-xl border border-orangeMain/20">
             <span>✅ ครบ 77 จังหวัด • <span id="districtTotal">928</span> อำเภอ/เขต • รพ.ทุกอำเภอ</span>
             <span class="text-orangeSoft font-medium">🐾</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-2.5">
+          <div id="thPlaceGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-2.5">
             <div>
               <label for="birthProvince" class="block text-[11px] text-violet-200/60 mb-1">จังหวัด (77 จังหวัด)</label>
               <input type="text" id="provinceSearch" placeholder="🔍 พิมพ์ค้นหาจังหวัด..." class="w-full rounded-xl px-3 py-1.5 text-xs mb-1.5">
@@ -277,7 +296,7 @@
             </div>
           </div>
 
-          <div>
+          <div id="thHospitalWrap">
             <label for="birthHospital" class="block text-[11px] text-violet-200/60 mb-1">โรงพยาบาล / สถานที่เกิด (ไม่บังคับ)</label>
             <input type="text" id="hospitalSearch" placeholder="🔍 พิมพ์ค้นหาชื่อโรงพยาบาล (เช่น ศิริราช, ศรีนครินทร์, ขุขันธ์)..." class="w-full rounded-xl px-3 py-1.5 text-xs mb-1.5">
             <select id="birthHospital" class="w-full rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-medium cursor-pointer"></select>
@@ -302,6 +321,20 @@
                 <label for="customLon" class="block text-[11px] text-violet-100/80 mb-1">ลองจิจูด (-180 ถึง 180)</label>
                 <input type="number" id="customLon" step="0.0001" min="-180" max="180" value="100.5318" class="w-full rounded-xl px-3 py-2 text-sm font-medium">
               </div>
+            </div>
+          </div>
+
+          <div id="enPlaceBox" class="hidden">
+            <input type="text" id="citySearch" autocomplete="off" spellcheck="false" placeholder="🔍 Type your birth city (e.g. London, New York, Sydney)" class="w-full rounded-xl px-3.5 py-3 text-sm sm:text-base font-medium">
+            <div id="cityResults" class="city-results hidden" role="listbox" aria-label="Matching cities"></div>
+            <label class="en-check"><input type="checkbox" id="manualCoords" class="w-4 h-4 rounded accent-orange-400 cursor-pointer"><span>Can't find your city? Enter coordinates &amp; time zone manually</span></label>
+            <div id="manualBox" class="en-manual hidden">
+              <div class="row2">
+                <div><label for="mLat">Latitude (−90 to 90, south = minus)</label><input type="number" id="mLat" step="0.0001" min="-90" max="90" placeholder="51.5074" class="w-full rounded-xl px-3 py-2 text-sm font-medium"></div>
+                <div><label for="mLon">Longitude (−180 to 180, west = minus)</label><input type="number" id="mLon" step="0.0001" min="-180" max="180" placeholder="-0.1278" class="w-full rounded-xl px-3 py-2 text-sm font-medium"></div>
+              </div>
+              <label for="mTz">Time zone of the birthplace</label>
+              <select id="mTz" class="w-full rounded-xl px-3 py-2 text-sm font-medium cursor-pointer"></select>
             </div>
           </div>
 
@@ -339,6 +372,8 @@
             </div>
           </div>
         </div>
+
+        <p id="enCompare" class="en-compare hidden"></p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-6 border-t border-orangeMain/20">
           <div id="tropicalAscBox" class="bg-inkDeep/75 rounded-2xl p-3.5 border border-orangeMain/20 text-center">
@@ -1050,8 +1085,8 @@
         };
       },
 
-      calculateAll(yearCE, month, day, hourLocal, minuteLocal, lat, lon) {
-        const utHour = hourLocal + minuteLocal / 60 - 7; // Thailand = UTC+7
+      calculateAll(yearCE, month, day, hourLocal, minuteLocal, lat, lon, utcOffset = 7) {
+        const utHour = hourLocal + minuteLocal / 60 - utcOffset; // Thailand = UTC+7 (EN mode: offset of birthplace)
         const jd = this.getJulianDay(yearCE, month, day, utHour);
         const ayanamsa = this.getLahiriAyanamsa(jd);
         const tropSun = this.getSunTropicalLongitude(jd);
@@ -1071,6 +1106,195 @@
     };
 
     // =========================================================================
+    // 3.5 ENGLISH MODE (โหมดภาษาอังกฤษสำหรับชาวต่างชาติ) — เปิดด้วย ?lang=en หรือปุ่ม English
+    // =========================================================================
+    const LANG = (function () {
+      let l = null;
+      try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+      if (l === 'en' || l === 'th') { try { localStorage.setItem('mom_lang', l); } catch (e) {} return l; }
+      try { l = localStorage.getItem('mom_lang'); } catch (e) {}
+      return l === 'en' ? 'en' : 'th';
+    })();
+
+    // ลิงก์คลิป/เพลย์ลิสต์ภาษาอังกฤษ (ถ้าว่าง ปุ่มจะพาไปหน้าวิดีโอทั้งหมดของช่อง)
+    const EN_VIDEO_URL = "";
+
+    const EN_MONTHS = ["January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"];
+
+    // index ตรงกับ ZODIAC_DATA (0 = เมษ / Aries)
+    const ZODIAC_EN = [
+      { name: "Aries", symbol: "♈", element: "Fire sign",
+        summary: "A brave trailblazer — quick-tempered but sincere, a natural leader who acts before anyone else.",
+        traits: ["Decisive and quick to start new things", "Straightforward — never beats around the bush", "Full of energy and bounces back fast", "Watch out for impatience and speaking before thinking"] },
+      { name: "Taurus", symbol: "♉", element: "Earth sign",
+        summary: "Steady and grounded, loves comfort and beauty, good at saving — someone others can always rely on.",
+        traits: ["Patient — sees things through to the end", "Great taste in art, food and fine things", "Loyal in love and friendship", "Watch out for stubbornness and clinging to the familiar"] },
+      { name: "Gemini", symbol: "♊", element: "Air sign",
+        summary: "Chatty, quick-witted and curious — adapts easily and gets along with everyone.",
+        traits: ["A gifted communicator — made for speaking, writing and sales", "Learns fast and juggles many interests", "Great sense of humor — the life of the group", "Watch out for getting bored easily and changing your mind often"] },
+      { name: "Cancer", symbol: "♋", element: "Water sign",
+        summary: "A gentle, intuitive protector who feels deeply for others and loves family above all.",
+        traits: ["Cares for people like family", "Sharp intuition — reads people well", "Great memory, deeply attached to the past", "Watch out for oversensitivity and overthinking"] },
+      { name: "Leo", symbol: "♌", element: "Fire sign",
+        summary: "A natural leader's aura — generous, proud and always stands out in a crowd.",
+        traits: ["Confident and expressive", "Big-hearted — helps and protects their people", "Made for the spotlight", "Watch out for pride and not taking criticism"] },
+      { name: "Virgo", symbol: "♍", element: "Earth sign",
+        summary: "Careful, analytical and organized — loves making everything a little better.",
+        traits: ["Great with details, rarely makes mistakes", "Logical and guided by facts", "Helps in practical, hands-on ways", "Watch out for overthinking and being too hard on yourself"] },
+      { name: "Libra", symbol: "♎", element: "Air sign",
+        summary: "Loves fairness and balance — charming, diplomatic and friendly to everyone.",
+        traits: ["Sees every side of a situation", "Refined taste, loves beauty", "A skilled negotiator who brings people together", "Watch out for indecision and trying too hard to please"] },
+      { name: "Scorpio", symbol: "♏", element: "Water sign",
+        summary: "Mysterious, determined and strong-willed — loves deeply and always sees the truth.",
+        traits: ["Focused and fully committed", "Sharp instincts — spots what others miss", "Loyal and protective of loved ones", "Watch out for jealousy and holding grudges"] },
+      { name: "Sagittarius", symbol: "♐", element: "Fire sign",
+        summary: "A freedom-loving optimist who loves travel and learning and searches for life's meaning.",
+        traits: ["Open-minded, loves new experiences", "Honest, sincere and funny", "Lucky with travel and education", "Watch out for avoiding commitment and overpromising"] },
+      { name: "Capricorn", symbol: "♑", element: "Earth sign",
+        summary: "Driven and disciplined, a long-term planner who climbs steadily to success.",
+        traits: ["Highly responsible and reliable", "Endures hardship well", "Good with money and management", "Watch out for stress and overworking"] },
+      { name: "Aquarius", symbol: "♒", element: "Air sign",
+        summary: "A visionary free spirit who values friendship and wants to make the world better.",
+        traits: ["Thinks outside the box", "Friends from all walks of life", "Idealistic with a strong sense of fairness", "Watch out for quiet stubbornness and seeming aloof"] },
+      { name: "Pisces", symbol: "♓", element: "Water sign",
+        summary: "Gentle, imaginative and compassionate, with a mystical, artistic soul.",
+        traits: ["Deeply understands how others feel", "Gifted in art, music and spirituality", "Kind-hearted, helps without expecting anything back", "Watch out for avoiding problems and being too soft-hearted"] }
+    ];
+
+    const FORECAST_EN = [
+      { love: "You love openly and directly. Your love life flows best when you add a little gentleness and listen more.",
+        work: "You thrive when you get to lead and start things. You work fast — just plan carefully before you act.",
+        money: "Great at earning, just as quick at spending. Set savings aside first and avoid money decisions when emotions run hot." },
+      { love: "Steady, slow-and-sure love; once committed you care deeply. Try welcoming a few new changes in your relationship.",
+        work: "Patience and attention to detail are your strengths — you build lasting success step by step.",
+        money: "You have a good relationship with money and save well. Watch spending on beautiful things and good food." },
+      { love: "You're drawn to people who are fun to talk to. Love works best with honest talk and regular time together.",
+        work: "You shine in communication, sales, teaching and content creation. You multitask well — keep your main focus clear.",
+        money: "Income comes from many directions, but so do small expenses. Tracking your spending will show more left over." },
+      { love: "You love deeply and care for a partner like family. Say how you feel instead of keeping it inside.",
+        work: "Suited to work that cares for people, service roles and warm teams. Colleagues naturally trust you.",
+        money: "Careful with money and saves for security. Don't spend so much on others that you struggle yourself." },
+      { love: "Devoted and gives your partner full respect. Love runs smoother when you let go of pride in an argument.",
+        work: "You excel in visible, leadership roles. People in charge tend to notice your talent.",
+        money: "Generous — you like spending on image and the people around you. A clear budget leaves more to save." },
+      { love: "You show love through small, sincere acts of care. Try lowering perfectionist expectations of your partner.",
+        work: "Precision, systems and data are your home ground. Bosses trust you with important work.",
+        money: "A skilled planner who spends sensibly. Don't worry about money so much that you never reward yourself." },
+      { love: "Charming — people are drawn to you. Good love needs balance on both sides; be brave in making decisions.",
+        work: "Strong at coordination, negotiation and creative or beauty fields. Excellent at working with others.",
+        money: "Good income through connections and friends. Watch overspending on beauty and socializing." },
+      { love: "Serious and very loyal in love. Things grow stronger when you ease jealousy and trust more.",
+        work: "Suited to deep work — research, analysis and anything confidential. You push on until it's done.",
+        money: "You manage money quietly but effectively, often with savings no one knows about. Avoid emotional money decisions." },
+      { love: "You want love that feels free, fun and full of adventure. Keeping small promises makes your partner feel secure.",
+        work: "You shine in travel, learning and teaching. A big-picture thinker, great for international work.",
+        money: "Money luck comes in waves. You spend generously on experiences — always keep an emergency fund." },
+      { love: "Serious and responsible in love — maybe not sweet, but steady. Make time for love in your busy schedule.",
+        work: "Hardworking with clear goals, you climb far. Suited to management and high-responsibility roles.",
+        money: "You build lasting wealth over time and plan well. Don't work so hard you forget to reward yourself." },
+      { love: "You want a love that feels like a best friend who gets you. You need space — show your feelings more often.",
+        work: "Original, creative ideas are your edge. Suited to tech, innovation and work that helps society.",
+        money: "Always full of new money-making ideas. Watch for unexpected expenses; a simple system brings stability." },
+      { love: "Romantic and deeply empathetic. Be careful not to give so much that you forget your own heart.",
+        work: "You shine in art, music, imaginative work and helping people.",
+        money: "So kind that money slips away easily. Keep savings in a separate account and save regularly to watch it grow." }
+    ];
+
+    // ปุ่มสลับภาษา ไทย / English
+    function setupLanguageSwitch() {
+      document.querySelectorAll('.lang-switch a').forEach((a) => {
+        const l = a.getAttribute('data-lang');
+        if (l === LANG) a.classList.add('on');
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          try { localStorage.setItem('mom_lang', l); } catch (err) {}
+          const u = new URL(location.href);
+          u.searchParams.set('lang', l);
+          location.href = u.toString();
+        });
+      });
+    }
+
+    // ข้อความคงที่ในหน้าเว็บ (เปลี่ยนเป็นภาษาอังกฤษตอนเปิดโหมด EN)
+    function applyStaticEnglish($) {
+      const setT = (sel, text, i = 0) => { const el = document.querySelectorAll(sel)[i]; if (el) el.textContent = text; };
+      const setH = (sel, html, i = 0) => { const el = document.querySelectorAll(sel)[i]; if (el) el.innerHTML = html; };
+      document.documentElement.lang = 'en';
+      document.title = 'Thai Astrology Rising Sign Calculator — Mystic Orange Cat (Mae Mor Som Som)';
+      const md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', 'Free Thai astrology calculator: find your Rising sign and Sun sign in Thai (sidereal) and Western (tropical) astrology, for any city in the world.');
+      setT('header h1', 'Thai Astrology Rising Sign Calculator');
+      setH('header p.text-violet-100\\/80', 'Find your <span class="text-orangeSoft font-medium">Rising sign (Ascendant)</span> and <span class="text-orangeSoft font-medium">Sun sign</span><br class="hidden sm:inline"> in Thai astrology (sidereal) and Western astrology (tropical) — free, for any city in the world');
+      setT('.stat-lbl', 'visits', 0); setT('.stat-lbl', 'people', 1); setT('.stat-lbl', 'calculations', 2);
+      // form
+      const labels = document.querySelectorAll('#astroForm label.text-orangeSoft');
+      if (labels[0]) labels[0].textContent = '1. Date of birth';
+      if (labels[1]) labels[1].textContent = '2. Time of birth (24-hour clock, as on your birth certificate)';
+      $('ceYearBadge').classList.add('hidden');
+      $('birthDay').setAttribute('aria-label', 'Day'); $('birthMonth').setAttribute('aria-label', 'Month'); $('birthYearBE').setAttribute('aria-label', 'Year');
+      $('birthHour').setAttribute('aria-label', 'Hour'); $('birthMinute').setAttribute('aria-label', 'Minute');
+      const uk = $('unknownTime'); if (uk && uk.nextElementSibling) uk.nextElementSibling.textContent = "I don't know my exact birth time";
+      $('unknownTimeHint').innerHTML = "* Without a birth time we can only find your <strong>Sun sign</strong> — your Rising sign changes about every 2 hours.";
+      setT('#astroForm span.text-orangeSoft', '3. Place of birth');
+      $('coordDisplay').textContent = 'Coordinates: -';
+      ['thPlaceBar', 'thPlaceGrid', 'thHospitalWrap', 'customHospitalBox', 'customCoordBox'].forEach((id) => { const el = $(id); if (el) el.classList.add('hidden'); });
+      $('enPlaceBox').classList.remove('hidden');
+      const sb = document.querySelector('#astroForm button[type="submit"] span:last-child'); if (sb) sb.textContent = 'Find my Thai Rising sign';
+      // results
+      setT('#cuspAlertBox p.font-semibold', 'Heads-up: your Rising sign is close to the border of two signs');
+      setT('#tropicalAscBox > div', 'Western Rising (Tropical)');
+      const boxes = document.querySelectorAll('#resultSection .grid > div');
+      if (boxes[1]) boxes[1].firstElementChild.textContent = 'Thai Sun sign (Sidereal)';
+      if (boxes[2]) boxes[2].firstElementChild.textContent = 'Western Sun sign (Tropical)';
+      setT('.fc-lbl', 'Love', 0); setT('.fc-lbl', 'Work', 1); setT('.fc-lbl', 'Money', 2);
+      setT('.fc-note', 'A general outlook based on your sign, for guidance and fun — not financial or investment advice.');
+      setT('#resultSection p.uppercase', 'MYSTIC ORANGE CAT • THAI ASTROLOGY & ORACLE READINGS');
+      setH('#resultSection p.max-w-md', 'Watch more readings on YouTube, make a card to share with friends, or copy your result into the comments on <span class="text-orangeSoft font-medium">Mae Mor Som Som</span>\'s videos ✨');
+      setT('#watchVideoText', 'Watch Mae Mor Som Som on YouTube');
+      const sc = document.querySelector('#shareCardBtn span:last-child'); if (sc) sc.textContent = 'Make a share card';
+      const cp = document.querySelector('#copyResultBtn span:last-child'); if (cp) cp.textContent = 'Copy my result';
+      setT('#resultSection details summary', '🔭 Astronomy details (Julian Day / Sidereal Time / Lahiri Ayanamsa)');
+      // follow + footer
+      setT('#socialSection p.font-serif', 'Follow Mae Mor Som Som');
+      setT('#socialSection p.text-xs', 'Thai astrology, oracle card readings and forecasts for all 12 signs 🐾');
+      setH('footer p', 'Calculated with spherical astronomy formulas (Meeus) and the Lahiri ayanamsa for the sidereal zodiac<br>City search by <a href="https://open-meteo.com/" target="_blank" rel="noopener" class="text-orangeSoft">Open-Meteo</a> (GeoNames data)', 0);
+      setH('footer p', '🐾 Made for <span class="text-orangeSoft font-medium">Mystic Orange Cat • Mae Mor Som Som — Astrology with AI</span>', 1);
+      // share card modal
+      $('cardModal').setAttribute('aria-label', 'Your share card');
+      $('cardPreview').setAttribute('alt', 'Your Thai astrology sign card');
+      setT('.card-hint', 'Press and hold the image to save it, or use the buttons below — then post it to your story or send it to a friend!');
+      $('cardShareBtn').textContent = '📤 Share';
+      $('cardSaveBtn').textContent = '💾 Save image';
+      $('cardSaveBtn').setAttribute('download', 'my-thai-rising-sign.jpg');
+      $('cardCloseBtn').textContent = 'Close';
+    }
+
+    // ---- เวลาตามเขตเวลาของสถานที่เกิด (รองรับเวลาออมแสง / Daylight Saving Time) ----
+    function tzOffsetMinutesAt(tz, utcMs) {
+      if (tz.indexOf('OFFSET:') === 0) return +tz.slice(7);
+      const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const p = {};
+      f.formatToParts(new Date(utcMs)).forEach((x) => { p[x.type] = x.value; });
+      const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+      return Math.round((asUTC - utcMs) / 60000);
+    }
+    // แปลงเวลาท้องถิ่นของสถานที่เกิด → ส่วนต่างจาก UTC (ชั่วโมง) ณ วันเวลานั้น
+    function localUtcOffsetHours(tz, y, mo, d, h, mi) {
+      try {
+        const local = Date.UTC(y, mo - 1, d, h, mi);
+        let off = tzOffsetMinutesAt(tz, local);
+        const off2 = tzOffsetMinutesAt(tz, local - off * 60000);
+        if (off2 !== off) off = off2;
+        return off / 60;
+      } catch (e) { return 0; }
+    }
+    function fmtOffset(hours) {
+      const s = hours < 0 ? '−' : '+', a = Math.abs(hours), hh = Math.floor(a), mm = Math.round((a - hh) * 60);
+      return `UTC${s}${hh}${mm ? ':' + String(mm).padStart(2, '0') : ''}`;
+    }
+
+    // =========================================================================
     // 4. UI
     // =========================================================================
     function initApp() {
@@ -1086,6 +1310,9 @@
       const locationPrecisionNote = $('locationPrecisionNote');
       const unknownTimeCheckbox = $('unknownTime'), timeInputWrapper = $('timeInputWrapper'), unknownTimeHint = $('unknownTimeHint');
       const ceYearBadge = $('ceYearBadge'), coordDisplay = $('coordDisplay');
+      const EN = LANG === 'en';
+      setupLanguageSwitch();
+      if (EN) applyStaticEnglish($);
 
       // ---- Brand background art + social buttons ----
       const ICONS = {
@@ -1094,9 +1321,9 @@
         tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9a4.9 4.9 0 0 1-1-.2z"/></svg>'
       };
       const SOCIAL_META = [
-        ['youtube', 'sb-yt', 'YouTube', 'กดติดตามช่อง'],
-        ['facebook', 'sb-fb', 'Facebook', 'กดถูกใจเพจ'],
-        ['tiktok', 'sb-tt', 'TikTok', 'กดฟอลโลว์']
+        ['youtube', 'sb-yt', 'YouTube', EN ? 'Subscribe' : 'กดติดตามช่อง'],
+        ['facebook', 'sb-fb', 'Facebook', EN ? 'Like our page' : 'กดถูกใจเพจ'],
+        ['tiktok', 'sb-tt', 'TikTok', EN ? 'Follow' : 'กดฟอลโลว์']
       ];
       const socialWrap = $('socialLinks');
       SOCIAL_META.forEach(([key, cls, label, sub]) => {
@@ -1125,11 +1352,11 @@
       // ---- Date / time dropdowns ----
       const addOpt = (sel, value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; sel.appendChild(o); };
       for (let d = 1; d <= 31; d++) addOpt(daySelect, d, `${d}`);
-      THAI_MONTHS.forEach((m, i) => addOpt(monthSelect, i + 1, m));
+      (EN ? EN_MONTHS : THAI_MONTHS).forEach((m, i) => addOpt(monthSelect, i + 1, m));
       const thisYearBE = new Date().getFullYear() + 543;
-      for (let y = thisYearBE; y >= 2443; y--) addOpt(yearSelect, y, `${y}`);
-      for (let h = 0; h <= 23; h++) addOpt(hourSelect, h, `${String(h).padStart(2, '0')} นาฬิกา`);
-      for (let m = 0; m <= 59; m++) addOpt(minuteSelect, m, `${String(m).padStart(2, '0')} นาที`);
+      for (let y = thisYearBE; y >= 2443; y--) addOpt(yearSelect, y, EN ? `${y - 543}` : `${y}`);   // value = พ.ศ. เสมอ (EN แสดงเป็น ค.ศ.)
+      for (let h = 0; h <= 23; h++) addOpt(hourSelect, h, EN ? `${String(h).padStart(2, '0')} h` + (h === 0 ? ' (midnight)' : h === 12 ? ' (noon)' : '') : `${String(h).padStart(2, '0')} นาฬิกา`);
+      for (let m = 0; m <= 59; m++) addOpt(minuteSelect, m, EN ? `${String(m).padStart(2, '0')} min` : `${String(m).padStart(2, '0')} นาที`);
 
       const updateCeBadge = () => { ceYearBadge.textContent = `ค.ศ. ${parseInt(yearSelect.value, 10) - 543}`; };
       yearSelect.addEventListener('change', updateCeBadge);
@@ -1266,10 +1493,112 @@
       }
 
       const updateCoordLabel = () => {
+        if (EN) { updateEnCoordLabel(); return; }
         const info = getSelectedLocationInfo();
         coordDisplay.textContent = `พิกัด: ${info.lat.toFixed(4)}°N, ${info.lon.toFixed(4)}°E`;
         locationPrecisionNote.textContent = info.precisionNote;
       };
+
+      // ---- EN mode: birth city search (Open-Meteo geocoding) + manual coordinates ----
+      let enCity = null;
+      const fmtLat = (v) => `${Math.abs(v).toFixed(4)}°${v >= 0 ? 'N' : 'S'}`;
+      const fmtLon = (v) => `${Math.abs(v).toFixed(4)}°${v >= 0 ? 'E' : 'W'}`;
+
+      function getEnLocation() {
+        if ($('manualCoords').checked) {
+          const la = parseFloat($('mLat').value), lo = parseFloat($('mLon').value), tz = $('mTz').value;
+          if (!(Number.isFinite(la) && la >= -90 && la <= 90 && Number.isFinite(lo) && lo >= -180 && lo <= 180 && tz)) return null;
+          const tzName = tz.indexOf('OFFSET:') === 0 ? fmtOffset(+tz.slice(7) / 60) : tz;
+          return { lat: la, lon: lo, tz, manual: true, shortLabel: `${fmtLat(la)}, ${fmtLon(lo)}`,
+            precisionNote: `🎯 Using your coordinates • Time zone: ${tzName}` };
+        }
+        if (!enCity) return null;
+        return { lat: enCity.lat, lon: enCity.lon, tz: enCity.tz, shortLabel: enCity.label,
+          precisionNote: `📍 ${enCity.label} • Time zone: ${enCity.tz} (daylight saving time is handled automatically)` };
+      }
+
+      function updateEnCoordLabel() {
+        const loc = getEnLocation();
+        if (!loc) {
+          coordDisplay.textContent = 'Coordinates: -';
+          locationPrecisionNote.textContent = $('manualCoords').checked
+            ? '🎯 Enter latitude, longitude and the time zone of your birthplace.'
+            : '📍 Type your birth city above and pick it from the list.';
+          return;
+        }
+        coordDisplay.textContent = `Coordinates: ${fmtLat(loc.lat)}, ${fmtLon(loc.lon)}`;
+        locationPrecisionNote.textContent = loc.precisionNote;
+      }
+
+      function setupEnPlace() {
+        const citySearch = $('citySearch'), cityResults = $('cityResults');
+        const manualCoords = $('manualCoords'), manualBox = $('manualBox'), mTz = $('mTz');
+
+        // time zone list (IANA names; fallback = fixed UTC offsets)
+        let zones = [];
+        try { zones = Intl.supportedValuesOf('timeZone'); } catch (e) {}
+        const guess = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })();
+        if (zones.length) {
+          zones.forEach((z) => addOpt(mTz, z, z.replace(/_/g, ' ')));
+          if (guess && zones.indexOf(guess) >= 0) mTz.value = guess;
+        } else {
+          for (let q = -48; q <= 56; q++) addOpt(mTz, `OFFSET:${q * 15}`, fmtOffset(q / 4));
+          mTz.value = 'OFFSET:0';
+        }
+
+        const showMsg = (msg) => { cityResults.innerHTML = `<div class="cr-msg"></div>`; cityResults.firstChild.textContent = msg; cityResults.classList.remove('hidden'); };
+        let timer = null, seq = 0;
+        citySearch.addEventListener('input', () => {
+          enCity = null; updateEnCoordLabel();
+          clearTimeout(timer);
+          const q = citySearch.value.trim();
+          if (q.length < 2) { cityResults.classList.add('hidden'); return; }
+          timer = setTimeout(async () => {
+            const my = ++seq;
+            showMsg('Searching…');
+            try {
+              const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=en&format=json`);
+              const data = await r.json();
+              if (my !== seq) return;
+              const list = (data && data.results) || [];
+              if (!list.length) { showMsg('No city found — try another spelling, a nearby bigger city, or enter coordinates manually.'); return; }
+              cityResults.innerHTML = '';
+              list.forEach((c) => {
+                const label = [c.name, c.admin1, c.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+                const b = document.createElement('button');
+                b.type = 'button'; b.setAttribute('role', 'option');
+                b.textContent = label;
+                const sm = document.createElement('small');
+                sm.textContent = `${fmtLat(c.latitude)}, ${fmtLon(c.longitude)} • ${c.timezone || ''}`;
+                b.appendChild(sm);
+                b.addEventListener('click', () => {
+                  enCity = { lat: c.latitude, lon: c.longitude, tz: c.timezone || 'UTC', label };
+                  citySearch.value = label;
+                  cityResults.classList.add('hidden');
+                  updateEnCoordLabel();
+                });
+                cityResults.appendChild(b);
+              });
+              cityResults.classList.remove('hidden');
+            } catch (e) {
+              if (my === seq) showMsg("Couldn't search right now — please try again, or enter coordinates manually below.");
+            }
+          }, 350);
+        });
+
+        manualCoords.addEventListener('change', () => {
+          const m = manualCoords.checked;
+          manualBox.classList.toggle('hidden', !m);
+          citySearch.disabled = m;
+          citySearch.classList.toggle('opacity-40', m);
+          if (m) {
+            cityResults.classList.add('hidden');
+            if (enCity) { $('mLat').value = enCity.lat.toFixed(4); $('mLon').value = enCity.lon.toFixed(4); if (zones.indexOf(enCity.tz) >= 0) mTz.value = enCity.tz; }
+          }
+          updateEnCoordLabel();
+        });
+        ['mLat', 'mLon', 'mTz'].forEach((id) => $(id).addEventListener(id === 'mTz' ? 'change' : 'input', updateEnCoordLabel));
+      }
 
       // ---- Visitor stats (sent to Code.gs; no birth data is sent) ----
       const shownStats = { views: 0, people: 0, calcs: 0 };
@@ -1324,6 +1653,7 @@
       renderProvinceOptions();
       provinceSelect.value = THAI_PROVINCES.findIndex(p => p.name === "กรุงเทพมหานคร");
       populateDistricts("ปทุมวัน", "โรงพยาบาลจุฬาลงกรณ์");
+      if (EN) setupEnPlace();
       updateCoordLabel();
 
       // ---- Events ----
@@ -1360,15 +1690,17 @@
         const isUnknown = unknownTimeCheckbox.checked;
         const hour = isUnknown ? 12 : +hourSelect.value;
         const minute = isUnknown ? 0 : +minuteSelect.value;
-        const loc = getSelectedLocationInfo();
+        const loc = EN ? getEnLocation() : getSelectedLocationInfo();
+        if (!loc) { showToast('Please search and choose your birth city first 🐾'); const cs = $('citySearch'); if (cs) cs.focus(); return; }
 
         const test = new Date(yearCE, month - 1, day);
         if (test.getMonth() !== month - 1) {
-          showToast(`วันที่ ${day} ${THAI_MONTHS[month - 1]} พ.ศ. ${yearBE} ไม่มีในปฏิทิน กรุณาเลือกวันใหม่ค่ะ`);
+          showToast(EN ? `${EN_MONTHS[month - 1]} ${day}, ${yearCE} isn't a real date — please pick again.` : `วันที่ ${day} ${THAI_MONTHS[month - 1]} พ.ศ. ${yearBE} ไม่มีในปฏิทิน กรุณาเลือกวันใหม่ค่ะ`);
           return;
         }
 
-        const res = AstroEngine.calculateAll(yearCE, month, day, hour, minute, loc.lat, loc.lon);
+        const utcOff = EN ? localUtcOffsetHours(loc.tz, yearCE, month, day, hour, minute) : 7;
+        const res = AstroEngine.calculateAll(yearCE, month, day, hour, minute, loc.lat, loc.lon, utcOff);
         let focus, share;
 
         if (isUnknown) {
@@ -1462,7 +1794,7 @@
 
         window.__lagnaCard = { focus: focus, isUnknown: isUnknown, sunThai: res.siderealSun.sign, sunTrop: res.tropicalSun.sign };
 
-        const ut = new Date(Date.UTC(yearCE, month - 1, day, hour - 7, minute));
+        const ut = new Date(Date.UTC(yearCE, month - 1, day, hour, minute - Math.round(utcOff * 60)));
         const pad = (n) => String(n).padStart(2, '0');
         const tech = $('astroTechDetails');
         tech.innerHTML = '';
@@ -1474,11 +1806,109 @@
           `• สถานที่เกิด: ${loc.shortLabel} (${loc.lat.toFixed(4)}°N, ${loc.lon.toFixed(4)}°E)`
         ].forEach(line => { const d = document.createElement('div'); d.textContent = line; tech.appendChild(d); });
 
-        sendStat('logCalc', isUnknown ? `ราศี${focus.name} (ไม่ทราบเวลาเกิด)` : `ลัคนา${focus.name}`);
+        if (EN) renderEnglish(res, isUnknown, loc, day, month, yearCE, hour, minute, utcOff, ut);
+        sendStat('logCalc', (EN ? '[EN] ' : '') + (isUnknown ? `ราศี${focus.name} (ไม่ทราบเวลาเกิด)` : `ลัคนา${focus.name}`));
 
         const rs = $('resultSection');
         rs.classList.remove('hidden');
         rs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // ---- EN mode: rewrite the result in English (Thai version is rendered first, then replaced) ----
+      function renderEnglish(res, isUnknown, loc, day, month, yearCE, hour, minute, utcOff, ut) {
+        const Z = (p) => ZODIAC_EN[p.signIndex];
+        const tSun = Z(res.siderealSun), tAsc = Z(res.siderealAsc), wSun = Z(res.tropicalSun), wAsc = Z(res.tropicalAsc);
+        const F = isUnknown ? tSun : tAsc;
+        const FC = FORECAST_EN[isUnknown ? res.siderealSun.signIndex : res.siderealAsc.signIndex];
+        const who = isUnknown ? F.name : `${F.name} Rising`;
+        const ay = Math.round(res.ayanamsa);
+        const pad = (n) => String(n).padStart(2, '0');
+        const dateStr = `${EN_MONTHS[month - 1]} ${day}, ${yearCE}`;
+
+        if (isUnknown) {
+          $('primaryBadge').textContent = 'Your Sun sign in Thai astrology (birth time unknown)';
+          $('mainSignTitle').textContent = F.name;
+          $('mainSignDegree').textContent = `Sun at ${res.siderealSun.formattedDeg} • ${F.element}`;
+          $('tropicalAscValue').textContent = 'Birth time unknown';
+          $('tropicalAscDeg').textContent = 'Needs your birth time';
+        } else {
+          $('primaryBadge').textContent = 'Your Rising sign in Thai astrology (Sidereal / Lahiri)';
+          $('mainSignTitle').textContent = who;
+          $('mainSignDegree').textContent = `Ascendant at ${res.siderealAsc.formattedDeg} • ${F.element}`;
+          $('tropicalAscValue').textContent = `${wAsc.symbol} ${wAsc.name} Rising`;
+          $('tropicalAscDeg').textContent = `Ascendant ${res.tropicalAsc.formattedDeg}`;
+          if (!$('cuspAlertBox').classList.contains('hidden')) {
+            const m15 = res.siderealAscMinus15, p15 = res.siderealAscPlus15;
+            const alt = Z(m15.signIndex !== res.siderealAsc.signIndex ? m15 : p15);
+            $('cuspAlertText').innerHTML = `Your Thai Ascendant is at <strong>${res.siderealAsc.formattedDeg} ${F.name}</strong>, close to the edge of the sign. If your recorded birth time is off by ±15 minutes, your Rising sign could be <strong>${alt.name} Rising</strong> instead (−15 min: ${Z(m15).name} ${m15.formattedDeg} / +15 min: ${Z(p15).name} ${p15.formattedDeg}). Try reading both signs and see which fits you best.`;
+          }
+        }
+        $('thaiSunValue').textContent = `${tSun.symbol} ${tSun.name}`;
+        $('thaiSunDeg').textContent = `Sun ${res.siderealSun.formattedDeg}`;
+        $('tropicalSunValue').textContent = `${wSun.symbol} ${wSun.name}`;
+        $('tropicalSunDeg').textContent = `Sun ${res.tropicalSun.formattedDeg}`;
+
+        // Western vs Thai comparison — the "wow" moment
+        const cmp = $('enCompare');
+        const sameSun = res.tropicalSun.signIndex === res.siderealSun.signIndex;
+        const sameAsc = res.tropicalAsc.signIndex === res.siderealAsc.signIndex;
+        const why = `Thai astrology uses the <b>sidereal zodiac</b>, which follows where the constellations really are in the sky today — about ${ay}° behind the Western (tropical) zodiac.`;
+        if (isUnknown) {
+          cmp.innerHTML = sameSun
+            ? `✨ You're a <b>${tSun.name}</b> in both Western and Thai astrology. ${why}`
+            : `✨ Surprise! In Western astrology you're a <b>${wSun.name}</b>, but in Thai astrology your Sun sign is <b>${tSun.name}</b>. ${why}`;
+        } else {
+          const lead = (sameSun && sameAsc) ? '✨ Your signs are the same in both systems!' : '✨ Surprise!';
+          cmp.innerHTML = `${lead} In Western astrology you're a <b>${wSun.name} Sun</b> with <b>${wAsc.name} Rising</b>. In Thai astrology you're a <b>${tSun.name} Sun</b> with <b>${tAsc.name} Rising</b>. ${why}`;
+        }
+        cmp.classList.remove('hidden');
+
+        // traits + outlook
+        $('traitCardHeading').textContent = `The strengths & charm of ${who}`;
+        $('traitSummary').textContent = F.summary;
+        const ul = $('traitBullets'); ul.innerHTML = '';
+        F.traits.forEach((t) => {
+          const li = document.createElement('li');
+          li.className = "flex items-start gap-2.5 bg-inkDeep/60 p-3 rounded-xl border border-orangeMain/15";
+          li.innerHTML = `<span class="text-orangeMain font-bold mt-0.5">✦</span><span></span>`;
+          li.lastChild.textContent = t;
+          ul.appendChild(li);
+        });
+        $('forecastCard').classList.remove('hidden');
+        $('forecastHeading').textContent = `Outlook for ${who}`;
+        $('fcLove').textContent = FC.love; $('fcWork').textContent = FC.work; $('fcMoney').textContent = FC.money;
+
+        // CTA + YouTube buttons
+        $('ctaHeading').textContent = `Hey ${who}! Your reading continues on YouTube`;
+        const watchBtn = $('watchVideoBtn');
+        const yt = (SOCIAL_LINKS.youtube || '').trim();
+        const vurl = EN_VIDEO_URL.indexOf('http') === 0 ? EN_VIDEO_URL : (yt.indexOf('http') === 0 ? yt.replace(/\/+$/, '') + '/videos' : '');
+        const fcCta = $('forecastCta');
+        if (vurl) {
+          watchBtn.href = vurl; watchBtn.classList.remove('hidden');
+          $('watchVideoText').textContent = 'Watch Mae Mor Som Som on YouTube';
+          fcCta.href = vurl; fcCta.classList.remove('hidden');
+          fcCta.textContent = `▶ Want more for ${who}? Watch Mae Mor Som Som's readings on YouTube`;
+        } else { watchBtn.classList.add('hidden'); fcCta.classList.add('hidden'); }
+
+        // text to copy
+        $('copyBuffer').value = isUnknown
+          ? `🔮 My result from Mae Mor Som Som (Mystic Orange Cat)\n• Born ${dateStr} (birth time unknown)\n• Thai Sun sign: ${tSun.name} | Western Sun sign: ${wSun.name}\nFind yours: https://${SITE_URL_TEXT}/?lang=en`
+          : `🔮 My result from Mae Mor Som Som (Mystic Orange Cat)\n• Born ${dateStr} at ${pad(hour)}:${pad(minute)} (${loc.shortLabel})\n• Thai astrology: ${tAsc.name} Rising, ${tSun.name} Sun\n• Western astrology: ${wAsc.name} Rising, ${wSun.name} Sun\nFind yours: https://${SITE_URL_TEXT}/?lang=en`;
+
+        // share card data
+        window.__lagnaCard = { focus: F, isUnknown: isUnknown, en: true };
+
+        // astronomy details
+        const tech = $('astroTechDetails'); tech.innerHTML = '';
+        [
+          `• Local time: ${dateStr} ${pad(hour)}:${pad(minute)}${isUnknown ? ' (assumed noon)' : ''} — ${fmtOffset(utcOff)}${loc.tz && loc.tz.indexOf('OFFSET:') !== 0 ? ' (' + loc.tz + ')' : ''}`,
+          `• Universal Time (UT): ${ut.getUTCDate()}/${ut.getUTCMonth() + 1}/${ut.getUTCFullYear()} ${pad(ut.getUTCHours())}:${pad(ut.getUTCMinutes())} UTC`,
+          `• Julian Day (JD): ${res.jd.toFixed(6)}`,
+          `• Local Sidereal Time: ${res.lst.toFixed(4)}° | GMST: ${res.gmst.toFixed(4)}°`,
+          `• Lahiri Ayanamsa: ${res.ayanamsa.toFixed(4)}°`,
+          loc.manual ? `• Birthplace: ${loc.shortLabel} (entered manually)` : `• Birthplace: ${loc.shortLabel} (${fmtLat(loc.lat)}, ${fmtLon(loc.lon)})`
+        ].forEach((line) => { const d = document.createElement('div'); d.textContent = line; tech.appendChild(d); });
       }
 
       // ---- Copy ----
@@ -1488,13 +1918,13 @@
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(text);
           } else { throw new Error('fallback'); }
-          showToast("คัดลอกผลลัคนาเรียบร้อย! นำไปวางคอมเมนต์ใต้คลิปได้เลยค่ะ");
+          showToast(EN ? "Copied! Paste it in the comments under our video 🐾" : "คัดลอกผลลัคนาเรียบร้อย! นำไปวางคอมเมนต์ใต้คลิปได้เลยค่ะ");
         } catch (e) {
           const buf = $('copyBuffer');
           buf.classList.remove('sr-only'); buf.select(); buf.setSelectionRange(0, 99999);
           const ok = document.execCommand('copy');
           buf.classList.add('sr-only');
-          showToast(ok ? "คัดลอกผลลัคนาเรียบร้อย! นำไปวางคอมเมนต์ใต้คลิปได้เลยค่ะ" : "คัดลอกอัตโนมัติไม่ได้ กรุณาลองใหม่อีกครั้งค่ะ");
+          showToast(EN ? (ok ? "Copied! Paste it in the comments under our video 🐾" : "Couldn't copy automatically — please try again.") : (ok ? "คัดลอกผลลัคนาเรียบร้อย! นำไปวางคอมเมนต์ใต้คลิปได้เลยค่ะ" : "คัดลอกอัตโนมัติไม่ได้ กรุณาลองใหม่อีกครั้งค่ะ"));
         }
       });
 
@@ -1565,11 +1995,12 @@
 
         const f = info.focus;
         const fy = H - 250;   // ตำแหน่งท้ายการ์ด (ชื่อเว็บ)
-        const title = info.isUnknown ? `ราศี${f.name}` : `ลัคนาราศี${f.name}`;
+        const L = !!info.en;
+        const title = L ? (info.isUnknown ? `${f.name}` : `${f.name} Rising`) : (info.isUnknown ? `ราศี${f.name}` : `ลัคนาราศี${f.name}`);
         const ts = fitFont(ctx, title, 400, DISPLAY, 124, 940);
         ctx.font = `400 40px ${SANS}`;
         const sumLines = thaiWrap(ctx, f.summary, 900).slice(0, 3);
-        const traits = (f.traits || []).filter((t) => t.indexOf('ควรระวัง') !== 0).slice(0, 3);
+        const traits = (f.traits || []).filter((t) => t.indexOf('ควรระวัง') !== 0 && t.indexOf('Watch out') !== 0).slice(0, 3);
         ctx.font = `500 36px ${SANS}`;
         const traitLines = traits.map((t) => thaiWrap(ctx, t, 790).slice(0, 2));
         // ความสูงเนื้อหาใต้แบนเนอร์ (คำนวณก่อน เพื่อย่อแบนเนอร์ให้พอดี ไม่ทับท้ายการ์ด)
@@ -1589,7 +2020,7 @@
         } else y = Math.max(120, (fy - 90) - contentH);
         ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = '#FFD9A0'; ctx.font = `500 48px ${HEAD}`;
-        ctx.fillText(info.isUnknown ? 'ราศีเกิดของฉัน (โหราศาสตร์ไทย) คือ' : 'ลัคนาของฉันคือ', W / 2, y + 30);
+        ctx.fillText(L ? (info.isUnknown ? 'My Thai astrology Sun sign is' : 'My Thai astrology Rising sign is') : (info.isUnknown ? 'ราศีเกิดของฉัน (โหราศาสตร์ไทย) คือ' : 'ลัคนาของฉันคือ'), W / 2, y + 30);
 
         // วงกลมสัญลักษณ์ราศี
         const cy = y + 150;
@@ -1639,11 +2070,11 @@
         ctx.strokeStyle = 'rgba(255,205,100,0.35)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(140, fy - 40); ctx.lineTo(W - 140, fy - 40); ctx.stroke();
         ctx.fillStyle = '#E9DDFF'; ctx.font = `400 38px ${HEAD}`;
-        ctx.fillText('เช็กลัคนาของคุณฟรีที่ 👇', W / 2, fy + 10);
+        ctx.fillText(L ? 'Find your Thai signs free at 👇' : 'เช็กลัคนาของคุณฟรีที่ 👇', W / 2, fy + 10);
         ctx.font = `600 60px ${HEAD}`; ctx.fillStyle = '#FFD27A';
         ctx.fillText(SITE_URL_TEXT, W / 2, fy + 90);
         ctx.font = `500 34px ${HEAD}`; ctx.fillStyle = 'rgba(255,217,160,0.9)';
-        ctx.fillText('🐾 แม่หมอส้มส้ม ดูดวงกับ AI', W / 2, fy + 155);
+        ctx.fillText(L ? '🐾 Mae Mor Som Som • Astrology with AI' : '🐾 แม่หมอส้มส้ม ดูดวงกับ AI', W / 2, fy + 155);
 
         return new Promise((ok) => c.toBlob((b) => ok(b), 'image/jpeg', 0.92));
       }
@@ -1652,7 +2083,7 @@
         const info = window.__lagnaCard;
         if (!info) return;
         const btn = $('shareCardBtn'); btn.disabled = true;
-        showToast('กำลังสร้างรูปการ์ด รอสักครู่ค่ะ...');
+        showToast(EN ? 'Creating your card...' : 'กำลังสร้างรูปการ์ด รอสักครู่ค่ะ...');
         try {
           cardBlob = await drawCard(info);
           if (!cardBlob) throw new Error('no blob');
@@ -1664,7 +2095,7 @@
           $('cardSaveBtn').href = cardUrl;
           let canShareFile = false;
           try {
-            const file = new File([cardBlob], 'ลัคนาของฉัน-แม่หมอส้มส้ม.jpg', { type: 'image/jpeg' });
+            const file = new File([cardBlob], EN ? 'my-thai-rising-sign.jpg' : 'ลัคนาของฉัน-แม่หมอส้มส้ม.jpg', { type: 'image/jpeg' });
             canShareFile = !!(navigator.canShare && navigator.canShare({ files: [file] }));
           } catch (e) {}
           $('cardShareBtn').classList.toggle('hidden', !canShareFile);
@@ -1672,14 +2103,14 @@
           $('toastMsg').classList.add('opacity-0');
           $('cardModal').classList.remove('hidden');
         } catch (e) {
-          showToast('สร้างรูปไม่สำเร็จ ลองกดใหม่อีกครั้งค่ะ');
+          showToast(EN ? "Couldn't create the card — please try again." : 'สร้างรูปไม่สำเร็จ ลองกดใหม่อีกครั้งค่ะ');
         } finally { btn.disabled = false; }
       });
       $('cardShareBtn').addEventListener('click', async () => {
         if (!cardBlob) return;
         try {
-          const file = new File([cardBlob], 'ลัคนาของฉัน-แม่หมอส้มส้ม.jpg', { type: 'image/jpeg' });
-          await navigator.share({ files: [file], text: `มาเช็กลัคนากับแม่หมอส้มส้มกัน 🔮 https://${SITE_URL_TEXT}` });
+          const file = new File([cardBlob], EN ? 'my-thai-rising-sign.jpg' : 'ลัคนาของฉัน-แม่หมอส้มส้ม.jpg', { type: 'image/jpeg' });
+          await navigator.share({ files: [file], text: EN ? `What's your sign in Thai astrology? 🔮 https://${SITE_URL_TEXT}/?lang=en` : `มาเช็กลัคนากับแม่หมอส้มส้มกัน 🔮 https://${SITE_URL_TEXT}` });
         } catch (e) {}
       });
       $('cardCloseBtn').addEventListener('click', () => $('cardModal').classList.add('hidden'));

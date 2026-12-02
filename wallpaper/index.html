@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วอลเปเปอร์สีประจำวันเกิด | แม่หมอส้มส้ม ดูดวงกับ AI</title>
+<meta name="description" content="แจกฟรี วอลเปเปอร์มือถือสีประจำวันเกิดทั้ง 7 วัน จากแม่หมอส้มส้ม ดูดวงกับ AI">
+<meta property="og:title" content="แจกฟรี! วอลเปเปอร์สีประจำวันเกิด จากแม่หมอส้มส้ม">
+<meta property="og:description" content="เลือกวันเกิดของคุณ แล้วกดโหลดไปตั้งหน้าจอได้เลย">
+<meta property="og:image" content="https://maemorsomsom.github.io/wallpaper/img/sun_thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0a24; --bg2:#1a1240; --gold:#f2c86b; --gold2:#ffe4a3; --text:#efe9ff; --muted:#b9b0d8;
+    --card:rgba(255,255,255,.05); --line:rgba(242,200,107,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:'Kanit',system-ui,sans-serif; font-weight:300; color:var(--text);
+    background:radial-gradient(1200px 600px at 50% -200px,#3a2470 0%,transparent 70%),
+               linear-gradient(180deg,var(--bg2),var(--bg) 40%);
+    background-attachment:fixed; min-height:100vh;
+  }
+  body::before{ /* ดาวระยิบ */
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.55;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 30%,#ffe4a3 50%,transparent 51%),
+      radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 85% 60%,#ffe4a3 50%,transparent 51%),
+      radial-gradient(1px 1px at 35% 75%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 55% 50%,#ffe4a3 50%,transparent 51%),
+      radial-gradient(1px 1px at 10% 85%,#fff 50%,transparent 51%);
+    background-size:300px 300px;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:28px 16px 40px; position:relative}
+  header{text-align:center; margin-bottom:22px}
+  .brand{color:var(--gold); font-weight:400; letter-spacing:.5px; font-size:15px}
+  h1{font-weight:600; font-size:clamp(26px,6vw,38px); margin:6px 0 8px; color:var(--gold2);
+     text-shadow:0 0 18px rgba(242,200,107,.35)}
+  .sub{color:var(--muted); margin:0 auto; max-width:560px; line-height:1.6}
+  .chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:20px 0 6px}
+  .chip{border:1px solid var(--line); color:var(--text); background:var(--card); border-radius:999px;
+        padding:6px 14px; font:inherit; font-size:15px; cursor:pointer; text-decoration:none;
+        display:inline-flex; align-items:center; gap:7px}
+  .chip i{width:11px; height:11px; border-radius:50%; display:inline-block}
+  .chip:hover{border-color:var(--gold)}
+  .tip{margin:16px auto 22px; max-width:640px; font-size:14px; color:var(--muted); text-align:center;
+       background:rgba(242,200,107,.08); border:1px dashed var(--line); border-radius:14px; padding:10px 14px; line-height:1.6}
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  @media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:18px; overflow:hidden;
+        display:flex; flex-direction:column; scroll-margin-top:16px; transition:border-color .2s, box-shadow .2s}
+  .card:target{border-color:var(--gold); box-shadow:0 0 0 2px rgba(242,200,107,.4)}
+  .card img{width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; display:block; background:#221a44}
+  .body{padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .day{font-weight:600; font-size:17px; display:flex; align-items:center; gap:8px}
+  .day i{width:12px; height:12px; border-radius:50%; box-shadow:0 0 8px currentColor}
+  .meaning{font-size:13.5px; color:var(--muted); line-height:1.55; margin:0; flex:1}
+  .btn{display:block; text-align:center; text-decoration:none; font-weight:400; color:#2a1a00;
+       background:linear-gradient(180deg,var(--gold2),var(--gold)); border-radius:12px; padding:9px 8px; margin-top:4px;
+       box-shadow:0 4px 14px rgba(242,200,107,.25)}
+  .btn:active{transform:translateY(1px)}
+  .btn.done{background:linear-gradient(180deg,#e9e3ff,#c9bff0)}
+  .note{margin:28px auto 0; max-width:640px; text-align:center; color:var(--muted); font-size:13.5px; line-height:1.7}
+  .links{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  footer{margin-top:22px; text-align:center; color:var(--gold); font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">✦ แม่หมอส้มส้ม • ดูดวงกับ AI ✦</div>
+    <h1>วอลเปเปอร์สีประจำวันเกิด</h1>
+    <p class="sub">แจกฟรีทั้ง 7 วันค่ะ เลือกวันเกิดของคุณ แล้วกดโหลดไปตั้งเป็นหน้าจอมือถือได้เลย ขนาดพอดีจอ 1080×1920</p>
+    <nav class="chips" aria-label="เลือกวันเกิด"></nav>
+  </header>
+
+  <div class="tip">📱 ถ้ากดแล้วรูปเปิดขึ้นมาแทนการดาวน์โหลด (มักเจอใน iPhone หรือตอนเปิดผ่านแอป Facebook, YouTube, TikTok)
+    ให้<b>กดค้างที่รูป</b> แล้วเลือก <b>“บันทึกรูปภาพ”</b> ค่ะ</div>
+
+  <main class="grid" id="grid"></main>
+
+  <p class="note">สีและสัญลักษณ์ในภาพออกแบบตามสีประจำวันเกิดและความหมายมงคลตามความเชื่อ
+    เพื่อเป็นกำลังใจทุกครั้งที่เปิดมือถือนะคะ 💛<br>
+    ภาพออกแบบด้วย AI • ใช้ส่วนตัวได้ฟรี ไม่อนุญาตให้นำไปขายต่อหรือแจกจ่ายในนามอื่น</p>
+
+  <div class="links">
+    <a class="chip" href="/">🔮 คำนวณลัคนาและราศีเกิดฟรี</a>
+    <a class="chip" href="https://www.youtube.com/@แม่หมอส้มส้ม" target="_blank" rel="noopener">▶ YouTube</a>
+    <a class="chip" href="https://web.facebook.com/profile.php?id=61596939114087" target="_blank" rel="noopener">Facebook</a>
+    <a class="chip" href="https://www.tiktok.com/@a4306590" target="_blank" rel="noopener">TikTok</a>
+  </div>
+  <footer>ด้วยรักและความปรารถนาดี จากแม่หมอส้มส้ม 🐱✨</footer>
+</div>
+
+<script>
+/* ===== ใส่ลิงก์ตัวนับยอดดาวน์โหลด (Google Apps Script Web App) ตรงนี้ =====
+   ถ้ายังว่างอยู่ หน้าเว็บยังใช้งานได้ปกติ แค่ยังไม่นับยอด */
+const COUNTER_URL = '';
+
+const DAYS = [
+  {id:'sun', name:'วันอาทิตย์',   color:'#e0383e', text:'ดวงอาทิตย์ส่องแสงอยู่ด้านหลังแม่หมอ หมายถึงความรุ่งโรจน์ ความมั่นใจ และชื่อเสียงที่สว่างไสว'},
+  {id:'mon', name:'วันจันทร์',    color:'#f5d04a', text:'พระจันทร์เสี้ยวกับแม่หมอที่ยิ้มอย่างสงบ หมายถึงความอ่อนโยน ใจสงบ และเสน่ห์ที่คนเอ็นดู'},
+  {id:'tue', name:'วันอังคาร',    color:'#f08cb5', text:'ดอกบัวลอยรอบตัว หมายถึงความกล้าที่มาพร้อมใจบริสุทธิ์ และสิ่งดีๆ ที่ค่อยๆ เบ่งบาน'},
+  {id:'wed', name:'วันพุธ',       color:'#3fb56b', text:'ใบไม้และเถาวัลย์สีทอง หมายถึงการเติบโต ความคล่องตัว และการค้าขายที่งอกงาม'},
+  {id:'thu', name:'วันพฤหัสบดี',  color:'#f08a2c', text:'หนังสือเรืองแสง หมายถึงปัญญา การเรียนรู้ และผู้ใหญ่คอยสนับสนุน'},
+  {id:'fri', name:'วันศุกร์',     color:'#6fb6f0', text:'ก้อนเมฆกับหัวใจสีทอง หมายถึงความรัก ความสุข และความอ่อนหวาน'},
+  {id:'sat', name:'วันเสาร์',     color:'#9b5de5', text:'ลูกแก้วกับกาแล็กซี หมายถึงความหนักแน่น ความอดทน และพลังที่ซ่อนอยู่ข้างใน'},
+];
+
+const grid = document.getElementById('grid');
+const chips = document.querySelector('.chips');
+
+function counted(id){ try{ return localStorage.getItem('wp_'+id)==='1'; }catch(e){ return false; } }
+function markCounted(id){ try{ localStorage.setItem('wp_'+id,'1'); }catch(e){} }
+
+function hit(id){
+  if(!COUNTER_URL || counted(id)) return;           // นับครั้งเดียวต่อเครื่องต่อภาพ
+  markCounted(id);
+  const url = COUNTER_URL + (COUNTER_URL.includes('?')?'&':'?') + 'hit=' + id + '&t=' + Date.now();
+  try{ fetch(url,{mode:'no-cors',keepalive:true}).catch(()=>{}); }
+  catch(e){ new Image().src = url; }
+}
+
+DAYS.forEach(d=>{
+  chips.insertAdjacentHTML('beforeend',
+    `<a class="chip" href="#${d.id}"><i style="background:${d.color}"></i>${d.name.replace('วัน','')}</a>`);
+  grid.insertAdjacentHTML('beforeend', `
+    <article class="card" id="${d.id}">
+      <img src="img/${d.id}_thumb.jpg" alt="วอลเปเปอร์แม่หมอแมวส้ม สีประจำ${d.name}" loading="lazy" width="540" height="960">
+      <div class="body">
+        <div class="day"><i style="background:${d.color};color:${d.color}"></i>${d.name}</div>
+        <p class="meaning">${d.text}</p>
+        <a class="btn" href="img/${d.id}.jpg" download="วอลเปเปอร์${d.name}_แม่หมอส้มส้ม.jpg" data-id="${d.id}">⬇ ดาวน์โหลด</a>
+      </div>
+    </article>`);
+});
+
+grid.addEventListener('click', e=>{
+  const b = e.target.closest('.btn'); if(!b) return;
+  hit(b.dataset.id);
+  b.classList.add('done'); b.textContent = '✓ โหลดแล้ว (กดอีกครั้งได้)';
+});
+</script>
+</body>
+</html>
