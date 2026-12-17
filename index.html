@@ -271,6 +271,12 @@
       <span class="wp-go">รับเลย</span>
     </a>
 
+    <a id="chongPromo" class="wp-promo" href="/pichong/">
+      <span aria-hidden="true" style="font-size:2rem;line-height:1;flex-shrink:0">🧧</span>
+      <span><span class="wp-t1">เช็กปีชง 2570 ฟรี!</span><span class="wp-t2">เกิด ม.ค.–ต้น ก.พ. ระวังดูนักษัตรผิดปี นับแบบจีนตามวันลิบชุนให้เลย</span></span>
+      <span class="wp-go">เช็กเลย</span>
+    </a>
+
     <!-- Input Card -->
     <main class="bg-inkCard/85 rounded-3xl p-5 sm:p-8 brand-border brand-glow mb-6">
       <form id="astroForm" class="space-y-5">
@@ -1286,7 +1292,7 @@
       $('coordDisplay').textContent = 'Coordinates: -';
       ['thPlaceBar', 'thPlaceGrid', 'thHospitalWrap', 'customHospitalBox', 'customCoordBox'].forEach((id) => { const el = $(id); if (el) el.classList.add('hidden'); });
       $('enPlaceBox').classList.remove('hidden');
-      const wpp = $('wpPromo'); if (wpp) wpp.classList.add('hidden');
+      const wpp = $('wpPromo'); if (wpp) wpp.classList.add('hidden'); const chp = $('chongPromo'); if (chp) chp.style.display = 'none'; // หน้าเช็กปีชงมีแต่ภาษาไทย
       const sb = document.querySelector('#astroForm button[type="submit"] span:last-child'); if (sb) sb.textContent = 'Find my Thai Rising sign';
       // results
       setT('#cuspAlertBox p.font-semibold', 'Heads-up: your Rising sign is close to the border of two signs');
