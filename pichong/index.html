@@ -122,6 +122,43 @@
   .links a{padding:.45rem .9rem; border-radius:999px; border:1px solid rgba(255,205,100,.45); background:rgba(20,8,45,.55); text-decoration:none; font-size:.85rem}
   .disc{text-align:center; font-size:.75rem; color:rgba(221,214,254,.6); margin-top:1.2rem}
   footer{text-align:center; color:var(--gold2); font-size:.85rem; margin-top:.8rem}
+  /* กลุ่มในตาราง */
+  .grp{margin-top:1rem}
+  .grp:first-child{margin-top:0}
+  .grp-h{font-weight:600; color:var(--gold2); font-size:.95rem; margin:0 0 .5rem}
+  .grp-h span{display:block; font-weight:400; font-size:.78rem; color:var(--muted)}
+  .grp .tbl{gap:.6rem}
+  .trow .rel{font-size:.8rem; color:var(--gold2); margin-top:.1rem}
+  .st-grp{display:inline-block; margin-top:.45rem; padding:.15rem .7rem; border-radius:999px; font-size:.75rem; color:var(--muted); border:1px solid rgba(255,205,100,.35)}
+  .why{margin-top:1rem; padding:1rem; border-radius:1rem; background:rgba(155,123,224,.14); border:1.5px solid rgba(190,160,255,.45); font-size:.9rem}
+  .why h3{margin:0 0 .4rem; font-family:'Noto Serif Thai',serif; color:var(--goldT); font-size:1.05rem}
+  .why p{margin:.35rem 0}
+  .box{margin-top:.9rem; padding:.85rem 1rem; border-radius:1rem; font-size:.9rem; text-align:left}
+  .box h3{margin:0 0 .35rem; font-size:.95rem; font-weight:600}
+  .box.belief{background:rgba(214,48,74,.10); border:1px solid rgba(255,140,140,.35)}
+  .box.belief h3{color:#ffc2c2}
+  .box.tip{background:rgba(63,181,107,.10); border:1px solid rgba(140,230,170,.35)}
+  .box.tip h3{color:#b8f5cf}
+  .box ul{margin:.2rem 0 0; padding:0; list-style:none}
+  .box li{display:flex; gap:.55rem; padding:.4rem 0; border-bottom:1px solid rgba(255,255,255,.07)}
+  .box li:last-child{border-bottom:0}
+  .joke{margin-top:.8rem; text-align:center; color:var(--gold2); font-size:.9rem}
+  .dual{display:grid; gap:.5rem; margin-top:.8rem; text-align:left}
+  .dual div{padding:.6rem .8rem; border-radius:.8rem; background:var(--deep); border:1px solid rgba(255,168,60,.2); font-size:.88rem}
+  .choice3{display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:.6rem}
+  .choice3 button{font:inherit; font-size:.85rem; padding:.6rem .4rem; border-radius:.8rem; cursor:pointer; background:rgba(20,8,45,.75); border:1.5px solid rgba(255,205,100,.45); color:var(--gold2)}
+  .choice3 button:first-child{grid-column:1 / -1}
+  .choice3 button.on{background:linear-gradient(180deg,#FFD9A0,#F6B73C); color:#2a1400; border-color:transparent; font-weight:600}
+  details.src{margin-top:1.25rem; border-radius:1.2rem; background:var(--card); border:1.5px solid var(--line); overflow:hidden}
+  details.src summary{cursor:pointer; padding:1rem 1.25rem; font-weight:600; color:var(--goldT); list-style:none; display:flex; justify-content:space-between; align-items:center}
+  details.src summary::-webkit-details-marker{display:none}
+  details.src summary::after{content:'▾'; transition:transform .2s}
+  details.src[open] summary::after{transform:rotate(180deg)}
+  details.src .inner{padding:0 1.25rem 1.1rem; font-size:.85rem}
+  details.src .item{padding:.6rem 0; border-top:1px solid rgba(255,255,255,.08)}
+  details.src .item b{color:var(--gold2); font-weight:600}
+  details.src .item a{color:#ffd9a0; word-break:break-all}
+  details.src .item div{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -152,10 +189,15 @@
 
   <section class="card">
     <h2 class="sec" style="margin-top:0">ปีชง 2570 มีปีไหนบ้าง</h2>
-    <div class="tbl" id="tbl"></div>
-    <p class="small">ปีที่นับร่วมอาจต่างกันตามตำรา ปีที่ชงตรงกับมะแมคือฉลูเพียงปีเดียว ปีชงเป็นความเชื่อส่วนบุคคล</p>
-    <p class="small">คนเกิดช่วงต้นปีให้ดูเกณฑ์ที่ใช้เทียบกับปีเกิดของตน (ลิบชุนหรือตรุษจีน) หากเกิดตรงวันลิบชุนและใช้เกณฑ์นี้ ให้ตรวจเวลาเปลี่ยนตามเขตเวลาเกิดด้วย เว็บนี้แสดงเวลาลิบชุนเป็นเวลาประเทศไทย</p>
-    <p class="small">* ปี พ.ศ. ในตารางคือปีที่นักษัตรนั้นเริ่ม ถ้าคุณเกิดเดือน ม.ค.–ต้น ก.พ. ให้กรอกวันเกิดด้านบนเพื่อเช็กให้ชัวร์</p>
+    <div id="tbl"></div>
+    <p class="small">ปีที่นับร่วมอาจต่างกันตามตำรา ปีที่ชงตรงกับมะแมคือฉลูเพียงปีเดียว ปีชงเป็นความเชื่อส่วนบุคคล และเว็บนี้ไม่ได้ให้คะแนนความรุนแรงเป็นเปอร์เซ็นต์</p>
+    <p class="small">* ปี พ.ศ. ในตารางคือปีที่นักษัตรนั้นเริ่ม คนเกิดช่วงต้นปี (ม.ค.–ต้น ก.พ.) ให้กรอกวันเกิดด้านบนเพื่อเช็กให้ชัวร์ หากเกิดตรงวันลิบชุน ให้ตรวจเวลาเปลี่ยนตามเขตเวลาที่เกิดด้วย (เว็บนี้แสดงเป็นเวลาประเทศไทย)</p>
+    <div class="why">
+      <h3>ทำไมบางเว็บบอกปีชงไม่เหมือนกัน?</h3>
+      <p>บางคนเปิดเว็บหนึ่งเจอปีชวด แต่อีกเว็บกลับเจอปีมะโรง แล้วตกลงใครชงกันแน่? 😸</p>
+      <p>สาเหตุมาจากแต่ละสำนักใช้เกณฑ์การจัดกลุ่มแตกต่างกันค่ะ ตามหลักความสัมพันธ์ของกิ่งดินจีน ปีชวดมีความสัมพันธ์แบบไห่กับปีมะแม ขณะที่บางตารางที่นิยมใช้ในประเทศไทยจัดปีมะโรงอยู่ในกลุ่มปีชงร่วม</p>
+      <p>สำหรับปี 2570 นักษัตรที่ชงตรงกับปีมะแมคือ<b>ปีฉลูเพียงปีเดียว</b>ค่ะ</p>
+    </div>
   </section>
 
   <section class="card how">
@@ -164,6 +206,29 @@
     <p>ปี 2570 ลิบชุนตรงกับ <b id="lc2570">4 ก.พ. 2570</b> ส่วนวันตรุษจีนคือ <b>6 ก.พ. 2570</b></p>
     <p>การเช็กจากปีเกิดเป็นการดูเบื้องต้น ถ้าอยากรู้ละเอียดว่าปีนี้กระทบดวงคุณแค่ไหน ต้องผูกดวงปาจื้อครบ 4 เสา (ปี เดือน วัน ยาม) กับซินแสค่ะ</p>
   </section>
+
+  <details class="src">
+    <summary>📚 แหล่งอ้างอิง</summary>
+    <div class="inner">
+      <div class="item"><b>หอดูดาวฮ่องกง · ตารางปฏิทินปี 2570 (ค.ศ. 2027)</b>
+        <div>ใช้ยืนยันวันตรุษจีน 6 ก.พ. 2570 และวันลิบชุน 4 ก.พ. 2570</div>
+        <a href="https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/2027e.pdf" target="_blank" rel="noopener">hko.gov.hk/en/gts/time/calendar/pdf/files/2027e.pdf</a></div>
+      <div class="item"><b>หอดูดาวฮ่องกง · ตารางปฏิทินปี 2510 (ค.ศ. 1967)</b>
+        <div>ตัวอย่างว่าวันตรุษจีนไม่ได้ตรงกันทุกปี (ปีนั้นตรงกับ 9 ก.พ. ส่วนลิบชุน 4 ก.พ.)</div>
+        <a href="https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/1967e.pdf" target="_blank" rel="noopener">hko.gov.hk/en/gts/time/calendar/pdf/files/1967e.pdf</a></div>
+      <div class="item"><b>มหาเฮง · ปีชง 2570</b>
+        <div>เกณฑ์ตามความสัมพันธ์ของกิ่งดินจีน: ฉลู ชง (冲) · มะแม ทับไท้ส่วย (值太歲) · จอ เฮ้ง (刑) · ชวด ไห่ (害) และไม่ได้นับปีมะโรง</div>
+        <a href="https://mahaheng.site/blog/pi-chong-2570" target="_blank" rel="noopener">mahaheng.site/blog/pi-chong-2570</a></div>
+      <div class="item"><b>โหราคม · ปีชง 2570</b>
+        <div>ตารางสรุปที่รวมปีมะโรงไว้ในกลุ่มชงร่วม และอธิบายปีชวดแยกไว้ในหัวข้อเรื่องความต่างของตำรา</div>
+        <a href="https://www.horakom.com/fortune/pee-chong/2570" target="_blank" rel="noopener">horakom.com/fortune/pee-chong/2570</a></div>
+      <div class="item"><b>ไทยรัฐ · เช็กก่อนไปไหว้ ปีชง 2570</b>
+        <div>ตัวอย่างตารางในสื่อไทยที่นับปีมะโรงเป็นปีชงร่วม (ชื่อเรียกแต่ละปีในสื่อไทยอาจไม่ตรงกับตำราจีนแบบดั้งเดิม)</div>
+        <a href="https://www.thairath.co.th/horoscope/belief/2978087" target="_blank" rel="noopener">thairath.co.th/horoscope/belief/2978087</a></div>
+      <div class="item"><b>วิธีคำนวณของเว็บนี้</b>
+        <div>เวลาลิบชุนคำนวณจากตำแหน่งดวงอาทิตย์ (ลองจิจูดสุริยะ 315°) ของแต่ละปี แสดงเป็นเวลาประเทศไทย เทียบกับเวลาที่เผยแพร่แล้วคลาดไม่เกินราว 1 นาที วันตรุษจีนใช้ตารางปฏิทินจีน ครอบคลุมปีเกิด พ.ศ. 2443–2570</div></div>
+    </div>
+  </details>
 
   <div class="links">
     <a href="/">🔮 คำนวณลัคนาฟรี</a>
@@ -192,20 +257,54 @@
   ];
   const ELEM = ['ไม้','ไม้','ไฟ','ไฟ','ดิน','ดิน','ทอง','ทอง','น้ำ','น้ำ']; // index = (ปีจีน - 4) mod 10
 
-  /* ---------- ปีชง 2570 (ปีมะแม) — ชงตรงมีฉลูปีเดียว ปีที่นับร่วมต่างกันตามตำรา ---------- */
+  /* ---------- ปีชง 2570 (ปีมะแม) ----------
+     lvl 1 = ชงตรง · 2 = ปีคักและปีเฮ้ง · 3 = แตกต่างตามตำรา
+     เว็บนี้ไม่ให้เปอร์เซ็นต์ความรุนแรง และไม่ได้บอกว่าทั้ง 5 ปีหนักเท่ากัน */
+  const GROUPS = {
+    1: {name:'กลุ่มที่ 1 · ปีชงตรง', hint:'ปีชงตรงของปีมะแมมีปีเดียว'},
+    2: {name:'กลุ่มที่ 2 · ปีคักและปีเฮ้ง', hint:'อยู่ในชุดความสัมพันธ์กับปีมะแมตามตำราจีน'},
+    3: {name:'กลุ่มที่ 3 · ปีที่แตกต่างตามตำรา', hint:'บางตำรานับ บางตำราไม่นับ'}
+  };
   const CHONG = {
-    1:  {cls:'st-full', label:'ชงตรง', type:'ฉลูอยู่ตรงข้ามกับมะแมพอดี (ที่มักเรียกว่าชง 100%)', short:'ชงตรง', tagBg:'#d6304a', tagFg:'#fff', chong:true,
-         desc:'ปีที่ชงตรงกับมะแมคือฉลูเพียงปีเดียว ตามความเชื่อเป็นปีที่ชีวิตมีแรงเปลี่ยนหลายด้าน เช่น งาน ที่อยู่ หรือคนรอบตัว ใช้ปีนี้วางแผนให้รอบคอบ ไม่ตัดสินใจเรื่องใหญ่ตอนอารมณ์ร้อน แล้วการเปลี่ยนแปลงจะกลายเป็นโอกาสได้ค่ะ'},
-    7:  {cls:'st-co', label:'ชงร่วม', type:'คัก · ปีนักษัตรเดียวกับปีเกิด', short:'ชงร่วม · คัก', tagBg:'#F29A2E', tagFg:'#2a1400', chong:true,
-         desc:'ปีนี้ปีนักษัตรวนกลับมาตรงกับปีเกิดของคุณ ตามความเชื่อเป็นปีที่มีเรื่องให้ปรับตัว ค่อยๆ ทำทีละเรื่อง จัดลำดับความสำคัญให้ดีค่ะ'},
-    10: {cls:'st-co', label:'ชงร่วม', type:'เฮ้ง · อยู่ในกลุ่มเฮ้งร่วมกับฉลูและมะแม', short:'ชงร่วม · เฮ้ง', tagBg:'#F29A2E', tagFg:'#2a1400', chong:true,
-         desc:'คำว่าเฮ้งเป็นชื่อความสัมพันธ์ในตำรา ไม่ได้แปลว่าจะมีเรื่องร้ายตามมา ตามความเชื่อมักตีความเรื่องแรงกดดันในงานและความสัมพันธ์ ตกลงหน้าที่ให้ชัด และอ่านเอกสารสัญญาให้ละเอียดก่อนตกลงค่ะ'},
-    0:  {cls:'st-maybe', label:'บางตำรานับ', type:'ไห่ · ชวดกับมะแมเป็นคู่ไห่', short:'บางตำรานับ · ไห่', tagBg:'#9b7be0', tagFg:'#1e0b45', chong:false,
-         desc:'หลายตารางในไทยไม่ได้นับปีชวด แต่บางตำรานับปีชวดด้วย เพราะชวดกับมะแมเป็นคู่ไห่ ซึ่งมักตีความถึงความขุ่นข้องใจที่สะสมจากเรื่องเล็กๆ ถ้าที่บ้านใช้ตำรานี้ ลองใส่ใจการสื่อสารกับคนใกล้ตัวให้มากขึ้นค่ะ'},
-    4:  {cls:'st-maybe', label:'บางตารางนับ', type:'บางตารางจัดเป็นปีชงร่วม', short:'บางตารางนับ', tagBg:'#9b7be0', tagFg:'#1e0b45', chong:false,
-         desc:'หลายตารางในไทยจัดปีมะโรงเป็นปีชงร่วม แต่บางตำราไม่ได้นับ ถ้าที่บ้านหรือศาลเจ้าที่ไปไหว้ประจำนับปีมะโรงด้วย จะไปไหว้ขอพรเพื่อความสบายใจก็ได้ค่ะ'}
+    1: {lvl:1, cls:'st-full', label:'ปีชงตรง', rel:'ชง (冲)', tagBg:'#d6304a', tagFg:'#fff',
+        what:'นักษัตรที่อยู่ตรงข้ามกับปีมะแมโดยตรง',
+        note100:'หลายตารางเรียกปีนี้ว่า "ชง 100%" ซึ่งเป็นคำเรียกชงตรงตามความเชื่อ ไม่ใช่โอกาสที่จะเกิดเรื่องร้ายนะคะ',
+        belief:'ตามความเชื่อจีน ปีที่อยู่ตรงข้ามปีนักษัตรประจำปีจะ "ปะทะ" กับไท้ส่วยเอี๊ย หลายตำราตีความว่าเป็นปีที่ชีวิตขยับเยอะ งานอาจเปลี่ยน บ้านอาจย้าย หรือคนรอบตัวเปลี่ยนบทบาท',
+        tips:['ก่อนตัดสินใจเรื่องใหญ่ ลองเอาแผนไปวางในชีวิตจริงก่อน เช่น ลองเดินทางไปที่ทำงานใหม่ในเวลาจริงสักวัน แล้วค่อยตัดสินใจ',
+              'อัปเดตเรซูเม่หรือแฟ้มผลงาน ให้ผลงานที่ภูมิใจที่สุดอยู่ครึ่งหน้าแรก เผื่อโอกาสมาเคาะประตู',
+              'เรื่องที่ตัดสินใจตอนอารมณ์ร้อน ขอเวลาคิดหนึ่งคืนก่อนตอบ'],
+        joke:'วัวยืนตรงข้ามแพะ ไม่ได้แปลว่าต้องชนกันนะคะ แค่ต้องมองทางให้ดี 🐮'},
+    7: {lvl:2, cls:'st-co', label:'ปีคัก', rel:'ทับไท้ส่วย (值太岁)', tagBg:'#F29A2E', tagFg:'#2a1400',
+        what:'ปีนักษัตรเดียวกับปีปัจจุบัน ปีเกิดวนกลับมาพอดี',
+        belief:'ตามความเชื่อ ปีที่นักษัตรวนกลับมาตรงกับปีเกิดเรียกว่าทับไท้ส่วย หลายตำราว่าเป็นปีที่มีเรื่องให้ทบทวนตัวเองและปรับตัว',
+        tips:['ลองเปิดรูปเก่าเมื่อ 12 ปีก่อน แล้วถามตัวเองว่าความฝันตอนนั้น ส่วนไหนที่ยังรักอยู่ ค่อยตั้งเป้าปีนี้จากตรงนั้น',
+              'จัดลำดับงานทีละเรื่อง ไม่ต้องทำทุกอย่างให้เสร็จในปีเดียว',
+              'ใครครบรอบอายุปีนี้ ถามเจ้าของวันเกิดก่อนว่าอยากฉลองแบบไหน บางทีแค่อยากไปทะเลกับลูกก็พอ'],
+        joke:'ปีของแพะทั้งที เป็นเจ้าภาพก็ต้องดูแลตัวเองก่อนแขกนะคะ 🐐'},
+    10:{lvl:2, cls:'st-co', label:'ปีเฮ้ง', rel:'เฮ้ง (刑)', tagBg:'#F29A2E', tagFg:'#2a1400',
+        what:'อยู่ในกลุ่มความสัมพันธ์ ฉลู จอ และมะแม',
+        belief:'เฮ้ง (刑) มักแปลว่า "ต้องโทษ" ฟังแล้วใจหาย แต่เป็นชื่อความสัมพันธ์ในตำรา ไม่ได้แปลว่าจะมีคดีความ หลายคนตีความไปที่แรงกดดันหรือความรับผิดชอบที่มากขึ้น',
+        tips:['รับงานจากใคร ตกลงให้ชัดว่าใครทำ ใครตรวจ และส่งเมื่อไหร่ ประโยคเดียวช่วยกันเข้าใจผิดได้เยอะ',
+              'อ่านสัญญาและเอกสารให้ครบก่อนเซ็น ถ้าไม่เข้าใจตรงไหนให้ถาม',
+              'งานที่เกินกำลัง บอกตั้งแต่เนิ่นๆ ยังมีเวลาหาคนมาช่วย'],
+        joke:'ใครขอให้ช่วย "แป๊บเดียว" ถามกลับก่อนนะคะว่าแป๊บเดียวของใคร 🐶'},
+    0: {lvl:3, cls:'st-maybe', label:'ปีไห่ตามบางตำรา', rel:'ไห่ (害)', tagBg:'#9b7be0', tagFg:'#1e0b45',
+        what:'ปีชวดกับปีมะแมเป็นคู่ไห่ตามหลักความสัมพันธ์ของกิ่งดินจีน',
+        belief:'บางตำราจัดปีชวดไว้ในกลุ่มที่ควรระมัดระวังในปีนี้ เพราะเป็นคู่ไห่กับมะแม มักตีความถึงความขุ่นข้องใจที่สะสมจากเรื่องเล็กๆ แต่หลายตารางในไทยไม่ได้นับปีชวดเป็นปีชง',
+        tips:['ก่อนส่งข้อความยาวๆ ตอนน้อยใจ ลองเขียนแยกสองบรรทัด: เขาพูดว่าอะไร กับเราคิดว่าเขาหมายถึงอะไร แล้วดูว่ามีคำไหนที่เราเติมเอง',
+              'เรื่องเล็กที่ค้างใจ คุยตอนที่มันยังเล็กอยู่',
+              'เลือกถามเรื่องที่เรารับผิดชอบได้ก่อน เช่น ขอโทษที่เลื่อนนัด แล้วเสนอวันใหม่ให้ชัด'],
+        joke:'"ตามใจเธอเลย" ไม่จำเป็นต้องแปลว่างอนเสมอไปนะคะ 🐭'},
+    4: {lvl:3, cls:'st-maybe', label:'ชงร่วมตามบางตำรา', rel:'ตามตารางที่ใช้กันในไทยบางชุด', tagBg:'#9b7be0', tagFg:'#1e0b45',
+        what:'บางตารางในประเทศไทยจัดปีมะโรงอยู่ในกลุ่มปีชงร่วม',
+        belief:'ตามความสัมพันธ์ของกิ่งดินจีนแบบดั้งเดิม มะโรงไม่ได้เป็นคู่ชง เฮ้ง หรือไห่กับมะแม แต่บางตารางที่นิยมในไทยจัดไว้ในกลุ่มชงร่วม จึงขึ้นอยู่กับว่าที่บ้านหรือศาลเจ้าที่ไปประจำใช้ตารางไหนค่ะ',
+        tips:['ถ้าคนที่บ้านเป็นห่วง ลองถามก่อนว่าท่านห่วงเรื่องอะไรที่สุด แล้วช่วยกันแก้ที่เรื่องนั้น',
+              'มีวันสำคัญอย่างงานแต่งหรือย้ายบ้าน ถามหาที่มาของคำทำนายได้เสมอ ก่อนจะเปลี่ยนแผนทั้งหมด',
+              'ถ้าไปไหว้แล้วสบายใจ ชวนคนในบ้านไปด้วยกันเลย ได้ทั้งพรได้ทั้งเวลาครอบครัว'],
+        joke:'มังกรมีสิทธิ์ถามหาที่มาของคำทำนายเสมอค่ะ 🐲'}
   };
   const ORDER = [1, 7, 10, 0, 4];
+  const labelOf = (ai) => CHONG[ai] ? CHONG[ai].label : 'ไม่อยู่ในกลุ่มปีชง';
 
   const MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
   const MSHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -244,19 +343,21 @@
   }
   mSel.addEventListener('change', fixDays); ySel.addEventListener('change', fixDays);
 
-  /* ---------- ตารางปีชง ---------- */
+  /* ---------- ตารางปีชง (3 กลุ่ม) ---------- */
   function yearsList(ai){
     const out = [];
-    for (let y = 1900; y <= TARGET_CE; y++) if (animalOf(y) === ai) out.push(y + 543);
+    for (let y = BASE; y <= TARGET_CE; y++) if (animalOf(y) === ai) out.push(y + 543);
     return out;
   }
   function renderTable(myAi){
-    $('tbl').innerHTML = ORDER.map(ai => {
-      const a = ANIMALS[ai], c = CHONG[ai];
-      return `<div class="trow${ai === myAi ? ' me' : ''}"><span class="em" aria-hidden="true">${a.e}</span><div>
-        <div><span class="nm">ปี${a.n} (${a.a})</span><span class="tag" style="background:${c.tagBg};color:${c.tagFg}">${c.short}</span></div>
-        <div class="yrs">เกิดปี ${yearsList(ai).filter(y => y >= 2465).join(', ')}</div></div></div>`;
-    }).join('');
+    $('tbl').innerHTML = [1, 2, 3].map(l => `<div class="grp"><div class="grp-h">${GROUPS[l].name}<span>${GROUPS[l].hint}</span></div><div class="tbl">` +
+      ORDER.filter(ai => CHONG[ai].lvl === l).map(ai => {
+        const a = ANIMALS[ai], c = CHONG[ai];
+        return `<div class="trow${ai === myAi ? ' me' : ''}"><span class="em" aria-hidden="true">${a.e}</span><div>
+          <div><span class="nm">ปี${a.n} (${a.a})</span><span class="tag" style="background:${c.tagBg};color:${c.tagFg}">${c.label}</span></div>
+          <div class="rel">ความสัมพันธ์: ${c.rel}</div>
+          <div class="yrs">เกิดปี ${yearsList(ai).join(', ')}</div></div></div>`;
+      }).join('') + `</div></div>`).join('');
   }
   renderTable(-1);
   const lc27 = lichunTH(TARGET_CE);
@@ -267,13 +368,16 @@
   $('f').addEventListener('submit', (e) => {
     e.preventDefault();
     const d = +dSel.value, m = +mSel.value, yBE = +ySel.value;
-    if (!d || !m || !yBE) { $('err').textContent = 'กรุณาเลือก วัน เดือน และปีเกิดให้ครบนะคะ'; return; }
-    $('err').textContent = '';
+    const hideResult = () => { $('result').classList.add('hidden'); renderTable(-1); };
+    if (!d || !m || !yBE) { $('err').textContent = 'กรุณาเลือก วัน เดือน และปีเกิดให้ครบนะคะ'; hideResult(); return; }
     const y = yBE - 543;
+    if (d > daysIn(m, y)) { $('err').textContent = `วันที่ ${d} ${MONTHS[m - 1]} ${yBE} ไม่มีในปฏิทินค่ะ ลองเลือกใหม่อีกครั้งนะคะ`; hideResult(); return; }
     const lc = lichunTH(y), cny = cnyOf(y);
+    if (!lc) { $('err').textContent = 'เว็บนี้รองรับปีเกิด พ.ศ. 2443–2570 ค่ะ'; hideResult(); return; }
+    $('err').textContent = '';
     const c = cmp(m, d, lc.m, lc.d);
     const before = y - 1, after = y;
-    last = {d, m, y, lc, cny, edge: c === 0, pick: null,
+    last = {d, m, y, lc, cny, edge: c === 0, pick: 'unknown',
       cyLichun: c < 0 ? before : after,
       cyCny: cny ? (cmp(m, d, cny.m, cny.d) < 0 ? before : after) : null};
     render();
@@ -281,56 +385,83 @@
     $('result').scrollIntoView({behavior: 'smooth', block: 'start'});
   });
 
-  function statusOf(ai){ return CHONG[ai] || null; }
-  function isChong(ai){ return !!(CHONG[ai] && CHONG[ai].chong); }
+  function statusBlock(ai){
+    const c = CHONG[ai];
+    if (!c) return `<div class="status st-ok">ไม่อยู่ในกลุ่มปีชง ✓</div><div class="st-type">ตามเกณฑ์ที่เว็บนี้นำเสนอ</div>`;
+    return `<div class="status ${c.cls}">${c.label}</div><div class="st-type">ความสัมพันธ์: ${c.rel}</div><div class="st-grp">${GROUPS[c.lvl].name}</div>`;
+  }
 
   function render(){
     const r = last, el = $('result');
     const birth = `${r.d} ${MONTHS[r.m - 1]} ${r.y + 543}`;
-    // ปีจีนที่ใช้ (กรณีเกิดวันลิบชุนพอดี ให้เลือกก่อน/หลังเวลา)
-    const cy = r.edge ? (r.pick === 'before' ? r.y - 1 : r.y) : r.cyLichun;
-    const ai = animalOf(cy), a = ANIMALS[ai], st = statusOf(ai);
-    const beAi = animalOf(r.y);   // ถ้าดูจาก พ.ศ. ตรงๆ
-    let h = `<div class="res-top reveal">
-      <div class="res-small">คนเกิดวันที่ ${birth}</div>
-      <div class="animal" aria-hidden="true">${a.e}</div>
-      <div class="res-small">นักษัตรแบบจีนของคุณคือ</div>
-      <div class="res-name">ปี${a.n}</div>
-      <div class="res-elem">${a.a} · ธาตุ${elemOf(cy)}</div>`;
-    if (st) h += `<div class="status ${st.cls}">${st.label}</div><div class="st-type">${st.type}</div>`;
-    else h += `<div class="status st-ok">ปี 2570 ไม่ชง ✓</div>`;
-    h += `</div>`;
+    const unknown = r.edge && r.pick === 'unknown';
+    let h, ai, a, st, shareText;
 
-    // กรณีเกิดวันลิบชุนพอดี
+    if (unknown) {
+      // เกิดวันลิบชุนพอดีและไม่ทราบเวลาเกิด: แสดงทั้งสองนักษัตร
+      const ab = animalOf(r.y - 1), aa = animalOf(r.y);
+      ai = -1;
+      h = `<div class="res-top reveal">
+        <div class="res-small">คนเกิดวันที่ ${birth}</div>
+        <div class="animal" aria-hidden="true" style="font-size:2.1rem;white-space:nowrap;width:8rem;border-radius:3rem;gap:.2rem">${ANIMALS[ab].e}${ANIMALS[aa].e}</div>
+        <div class="res-small">นักษัตรแบบจีนของคุณอาจเป็น</div>
+        <div class="res-name">ปี${ANIMALS[ab].n} หรือ ปี${ANIMALS[aa].n}</div>
+        <div class="dual">
+          <div>ถ้าเกิดก่อน ${fmtTime(r.lc)} → <b>ปี${ANIMALS[ab].n}</b> · ${labelOf(ab)}</div>
+          <div>ถ้าเกิดตั้งแต่ ${fmtTime(r.lc)} → <b>ปี${ANIMALS[aa].n}</b> · ${labelOf(aa)}</div>
+        </div></div>`;
+      shareText = `🧧 ฉันเกิดวันลิบชุนพอดี นักษัตรจีนเป็นได้ทั้งปี${ANIMALS[ab].n}และปี${ANIMALS[aa].n} แล้วแต่เวลาเกิด`;
+    } else {
+      const cy = r.edge ? (r.pick === 'before' ? r.y - 1 : r.y) : r.cyLichun;
+      ai = animalOf(cy); a = ANIMALS[ai]; st = CHONG[ai];
+      h = `<div class="res-top reveal">
+        <div class="res-small">คนเกิดวันที่ ${birth}</div>
+        <div class="animal" aria-hidden="true">${a.e}</div>
+        <div class="res-small">นักษัตรแบบจีนของคุณคือ</div>
+        <div class="res-name">ปี${a.n}</div>
+        <div class="res-elem">${a.a} · ธาตุ${elemOf(cy)}</div>
+        ${statusBlock(ai)}</div>`;
+      shareText = `🧧 ฉันเกิดปี${a.n} (นับแบบจีนตามวันลิบชุน)\nปีชง 2570: ${st ? st.label + ' · ' + st.rel : 'ไม่อยู่ในกลุ่มปีชง ✓'}`;
+    }
+
+    // เกิดวันลิบชุนพอดี
     if (r.edge) {
-      const pb = ANIMALS[animalOf(r.y - 1)], pa = ANIMALS[animalOf(r.y)];
-      h += `<div class="note"><b>คุณเกิดวันลิบชุนพอดี!</b> ปีนั้นลิบชุนเข้าเวลา <b>${fmtTime(r.lc)}</b> (เวลาไทย)<br>
-        เกิดก่อนเวลานี้ = ปี${pb.n} · เกิดตั้งแต่เวลานี้ = ปี${pa.n} เลือกให้ตรงกับเวลาเกิดของคุณนะคะ
-        <div class="choice"><button type="button" data-pick="before" class="${r.pick === 'before' ? 'on' : ''}">เกิดก่อน ${fmtTime(r.lc)}</button>
-        <button type="button" data-pick="after" class="${r.pick !== 'before' ? 'on' : ''}">เกิดตั้งแต่ ${fmtTime(r.lc)}</button></div></div>`;
-    } else if (beAi !== ai) {
-      // ดูจาก พ.ศ. แล้วผิด
-      h += `<div class="note">💡 <b>ถ้าดูจากเลข พ.ศ. ตรงๆ จะได้ปี${ANIMALS[beAi].n}</b> แต่คุณเกิดก่อนวันลิบชุนของปีนั้น (${fmtDate(r.lc, r.y)} เวลา ${fmtTime(r.lc)}) ตามหลักจีนจึงยังนับเป็น <b>ปี${a.n}</b>${isChong(beAi) && !isChong(ai) ? ' คุณจึง <b>ไม่ได้อยู่ในกลุ่มชงหลัก</b> แม้ตาม พ.ศ. จะดูเหมือนชง' : (isChong(ai) && !isChong(beAi) ? ' คุณจึง <b>อยู่ในกลุ่มชง</b> ทั้งที่ตาม พ.ศ. ดูเหมือนไม่ชง' : '')}</div>`;
+      h += `<div class="note"><b>คุณเกิดวันลิบชุนพอดี!</b> ปีนั้นลิบชุนเข้าเวลา <b>${fmtTime(r.lc)}</b> (เวลาประเทศไทย) ผลจึงอาจคาบเกี่ยวสองนักษัตร ถ้าทราบเวลาเกิด เลือกได้เลยค่ะ ถ้าเกิดต่างประเทศให้เทียบเขตเวลาที่เกิดด้วย
+        <div class="choice3">
+          <button type="button" data-pick="unknown" class="${r.pick === 'unknown' ? 'on' : ''}">ไม่ทราบเวลาเกิด</button>
+          <button type="button" data-pick="before" class="${r.pick === 'before' ? 'on' : ''}">เกิดก่อน ${fmtTime(r.lc)}</button>
+          <button type="button" data-pick="after" class="${r.pick === 'after' ? 'on' : ''}">เกิดตั้งแต่ ${fmtTime(r.lc)}</button>
+        </div></div>`;
+    } else if (animalOf(r.y) !== ai) {
+      // ดูจาก พ.ศ. ตรงๆ แล้วได้คนละปี
+      const beAi = animalOf(r.y);
+      h += `<div class="note">💡 <b>ถ้าดูจากเลข พ.ศ. ตรงๆ จะได้ปี${ANIMALS[beAi].n}</b> (${labelOf(beAi)}) แต่คุณเกิดก่อนวันลิบชุนของปีนั้น (${fmtDate(r.lc, r.y)} เวลา ${fmtTime(r.lc)}) ตามหลักจีนจึงยังนับเป็น <b>ปี${a.n}</b> (${labelOf(ai)}) ค่ะ</div>`;
     }
 
     // สำนักที่นับตามวันตรุษจีน
     if (!r.edge && r.cyCny !== null && r.cyCny !== r.cyLichun) {
-      const ca = animalOf(r.cyCny), cst = statusOf(ca);
-      h += `<div class="note">🏮 บางสำนักนับปีใหม่ที่ <b>วันตรุษจีน</b> (ปีนั้นตรงกับ ${fmtDate(r.cny, r.y)}) ถ้านับแบบนั้น คุณจะเป็น <b>ปี${ANIMALS[ca].n}</b> ซึ่ง${cst ? `<b>${cst.short}</b>` : '<b>ไม่ชง</b>'}ในปี 2570 ค่ะ</div>`;
+      const ca = animalOf(r.cyCny);
+      h += `<div class="note">🏮 บางสำนักนับปีใหม่ที่ <b>วันตรุษจีน</b> (ปีนั้นตรงกับ ${fmtDate(r.cny, r.y)}) ถ้านับแบบนั้น คุณจะเป็น <b>ปี${ANIMALS[ca].n}</b> (${labelOf(ca)}) ค่ะ</div>`;
     }
 
-    // คำอธิบาย + คำแนะนำ
-    if (st) {
-      h += `<div class="desc">${st.desc}</div>
-        <h2 class="sec">${st.chong ? 'แก้ชงแบบทำเองได้' : 'ถ้าอยากไหว้เพื่อความสบายใจ'}</h2>
-        <ul class="tips">
-          <li><span class="ic">🙏</span><span>ไหว้ไท้ส่วยเอี๊ยประจำปี 2570 (องค์ที่ 44 ขุนพลเหลี่ยวเปี้ยไต่เจียงกุง) ที่ศาลเจ้าหรือวัดจีนใกล้บ้าน ช่วงต้นปีหลังตรุษจีน</span></li>
-          <li><span class="ic">🩸</span><span>ทำบุญแบบที่ได้ช่วยคนจริง เช่น บริจาคโลหิต บริจาคโลงศพ หรือช่วยเหลือผู้ที่ลำบาก</span></li>
-          <li><span class="ic">📝</span><span>ไม่ประมาท อ่านสัญญาให้ละเอียด คิดให้รอบก่อนตัดสินใจเรื่องใหญ่</span></li>
-          <li><span class="ic">😴</span><span>ดูแลสุขภาพ พักผ่อนให้พอ ขับขี่อย่างระมัดระวัง</span></li>
-        </ul>`;
+    if (!unknown) {
+      if (st) {
+        h += `<div class="desc"><b>${st.what}</b>${st.note100 ? `<br><span style="color:var(--muted);font-size:.85rem">${st.note100}</span>` : ''}</div>
+          <div class="box belief"><h3>🔮 ตามความเชื่อ${st.lvl === 3 ? ' (ถ้าที่บ้านใช้ตำรานี้)' : ''}</h3>
+            <p style="margin:.2rem 0 .4rem">${st.belief}</p>
+            <ul>
+              <li><span>🙏</span><span>ไหว้ไท้ส่วยเอี๊ยประจำปี 2570 (องค์ที่ 44 ขุนพลเหลี่ยวเปี้ยไต่เจียงกุง) ที่ศาลเจ้าหรือวัดจีน ช่วงหลังตรุษจีนตามสะดวก</span></li>
+              <li><span>🩸</span><span>ทำบุญแบบที่ได้ช่วยคนจริง เช่น บริจาคโลหิต หรือช่วยคนใกล้ตัวที่กำลังลำบาก</span></li>
+            </ul></div>
+          <div class="box tip"><h3>💡 คำแนะนำทั่วไป (ใช้ได้ไม่ว่าจะเชื่อเรื่องชงหรือไม่)</h3>
+            <ul>${st.tips.map(t => `<li><span>✔️</span><span>${t}</span></li>`).join('')}
+              <li><span>🧾</span><span>ซื้อชุดไหว้จากร้านไหน ขอทราบราคารวมทั้งหมดก่อนทุกครั้ง</span></li></ul></div>
+          <div class="joke">${st.joke}</div>`;
+      } else {
+        h += `<div class="desc">ปีมะแม 2570 นักษัตรของคุณไม่อยู่ในกลุ่มปีชงตามเกณฑ์ที่เว็บนี้นำเสนอค่ะ ใช้ชีวิตตามปกติได้เลย ถ้าอยากไปไหว้ขอพรเพื่อความสบายใจก็ไปได้ แต่ไม่ต้องเครียดนะคะ แล้วอย่าลืมส่งให้คนในบ้านเช็กด้วย เผื่อใครเกิดต้นปีแล้วจำนักษัตรผิดมาตลอด 😸</div>`;
+      }
     } else {
-      h += `<div class="desc">ปีมะแม 2570 นักษัตรของคุณไม่ได้อยู่ในกลุ่มปีชงค่ะ ใช้ชีวิตตามปกติ ทำบุญเสริมสิริมงคลได้ตามสะดวก และอย่าลืมส่งให้คนในบ้านเช็กด้วยนะคะ</div>`;
+      h += `<div class="desc">ถ้ายังไม่ทราบเวลาเกิด ลองถามคุณพ่อคุณแม่ หรือดูในสูติบัตรนะคะ พอรู้แล้วกดเลือกด้านบน แม่หมอจะอธิบายต่อให้ทันที</div>`;
     }
 
     h += `<div class="actions">
@@ -350,7 +481,7 @@
     });
     $('shareBtn').addEventListener('click', () => {
       const url = 'https://maemorsomsom.github.io/pichong/';
-      const text = `🧧 ฉันเกิดปี${a.n} (นับแบบจีน) ปี 2570 ${st ? st.short : 'ไม่ชง ✓'}\nเช็กปีชงของคุณฟรี (คนเกิด ม.ค.–ก.พ. ระวังดูผิดปี!) 👉 ${url}\n— แม่หมอส้มส้ม ดูดวงกับ AI`;
+      const text = `${shareText}\nเช็กปีชงของคุณฟรี (คนเกิด ม.ค.–ก.พ. ระวังดูผิดปี!) 👉 ${url}\n— แม่หมอส้มส้ม ดูดวงกับ AI`;
       if (navigator.share) { navigator.share({text}).catch(() => {}); return; }
       const done = () => toast('คัดลอกข้อความแล้ว นำไปวางแชร์ได้เลยค่ะ');
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt('คัดลอกข้อความนี้', text));
