@@ -1771,7 +1771,7 @@
           focus = res.siderealAsc.sign;
           $('primaryBadge').textContent = "ลัคนาโหราศาสตร์ไทย (นิรายนะ / Lahiri)";
           $('mainSignIcon').textContent = focus.symbol;
-          $('mainSignTitle').textContent = `ลัคนาราศี${focus.name}`;
+          $('mainSignTitle').textContent = `ลัคนา${focus.name}`;
           $('mainSignDegree').textContent = `องศาที่ ${res.siderealAsc.formattedDeg} (${focus.element})`;
           $('tropicalAscBox').classList.remove('opacity-50');
           $('tropicalAscValue').textContent = `${res.tropicalAsc.sign.symbol} ลัคนา${res.tropicalAsc.name}`;
@@ -1782,13 +1782,13 @@
           if (changes) {
             const alt = res.siderealAscMinus15.signIndex !== res.siderealAsc.signIndex ? res.siderealAscMinus15 : res.siderealAscPlus15;
             $('cuspAlertBox').classList.remove('hidden');
-            $('cuspAlertText').innerHTML = `ลัคนาของคุณอยู่ที่ <strong>${res.siderealAsc.formattedDeg} ราศี${focus.name}</strong> ซึ่งใกล้รอยต่อราศี หากเวลาเกิดจริงคลาดเคลื่อน ±15 นาที ลัคนาอาจเปลี่ยนเป็น <strong>ลัคนา${alt.name}</strong> ได้ (ช่วง −15 นาที: ${res.siderealAscMinus15.name} ${res.siderealAscMinus15.formattedDeg} / +15 นาที: ${res.siderealAscPlus15.name} ${res.siderealAscPlus15.formattedDeg}) แนะนำให้ฟังคำทำนายเทียบทั้ง 2 ลัคนาค่ะ`;
+            $('cuspAlertText').innerHTML = `ลัคนาของคุณคือ <strong>ลัคนา${focus.name} องศาที่ ${res.siderealAsc.formattedDeg}</strong> ซึ่งใกล้รอยต่อลัคนา หากเวลาเกิดจริงคลาดเคลื่อน ±15 นาที ลัคนาอาจเปลี่ยนเป็น <strong>ลัคนา${alt.name}</strong> ได้ (ช่วง −15 นาที: ลัคนา${res.siderealAscMinus15.name} ${res.siderealAscMinus15.formattedDeg} / +15 นาที: ลัคนา${res.siderealAscPlus15.name} ${res.siderealAscPlus15.formattedDeg}) แนะนำให้ฟังคำทำนายเทียบทั้ง 2 ลัคนาค่ะ`;
           } else {
             $('cuspAlertBox').classList.add('hidden');
           }
 
           const timeStr = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')} น.`;
-          share = `🔮 ผลเช็กลัคนาจากเว็บแม่หมอส้มส้ม (Mystic Orange Cat)\n• เกิด ${day} ${THAI_MONTHS[month - 1]} ${yearBE} เวลา ${timeStr} (${loc.shortLabel})\n• ลัคนาไทย: ลัคนาราศี${res.siderealAsc.name} (${res.siderealAsc.formattedDeg})\n• ลัคนาสากล: ลัคนาราศี${res.tropicalAsc.name} | ราศีเกิดไทย: ราศี${res.siderealSun.name}`;
+          share = `🔮 ผลเช็กลัคนาจากเว็บแม่หมอส้มส้ม (Mystic Orange Cat)\n• เกิด ${day} ${THAI_MONTHS[month - 1]} ${yearBE} เวลา ${timeStr} (${loc.shortLabel})\n• ลัคนาไทย: ลัคนา${res.siderealAsc.name} (${res.siderealAsc.formattedDeg})\n• ลัคนาสากล: ลัคนา${res.tropicalAsc.name} | ราศีเกิดไทย: ราศี${res.siderealSun.name}`;
         }
 
         $('thaiSunValue').textContent = `${res.siderealSun.sign.symbol} ราศี${res.siderealSun.name}`;
@@ -1796,7 +1796,7 @@
         $('tropicalSunValue').textContent = `${res.tropicalSun.sign.symbol} ราศี${res.tropicalSun.name}`;
         $('tropicalSunDeg').textContent = `อาทิตย์ ${res.tropicalSun.formattedDeg}`;
 
-        $('traitCardHeading').textContent = isUnknown ? `จุดเด่นและเสน่ห์ประจำราศี${focus.name}` : `จุดเด่นและเสน่ห์ประจำลัคนาราศี${focus.name}`;
+        $('traitCardHeading').textContent = isUnknown ? `จุดเด่นและเสน่ห์ประจำราศี${focus.name}` : `จุดเด่นและเสน่ห์ประจำลัคนา${focus.name}`;
         $('traitSummary').textContent = focus.summary;
         const ul = $('traitBullets'); ul.innerHTML = '';
         focus.traits.forEach(t => {
@@ -2031,7 +2031,7 @@
         const DISPLAY = "'Chonburi', 'Noto Serif Thai', serif";   // หัวข้อใหญ่
         const SANS = "'Mitr', 'Prompt', sans-serif";              // เนื้อความ
         const HEAD = "'Kanit', 'Prompt', sans-serif";             // ป้าย / ชื่อเว็บ
-        const sample = 'ลัคนาราศีของฉันคือ maemorsomsom';
+        const sample = 'ลัคนาและราศีของฉันคือ maemorsomsom';
         try {
           await Promise.all([
             document.fonts.load(`400 100px 'Chonburi'`, sample),
@@ -2062,7 +2062,7 @@
         const f = info.focus;
         const fy = H - 250;   // ตำแหน่งท้ายการ์ด (ชื่อเว็บ)
         const L = !!info.en;
-        const title = L ? (info.isUnknown ? `${f.name}` : `${f.name} Rising`) : (info.isUnknown ? `ราศี${f.name}` : `ลัคนาราศี${f.name}`);
+        const title = L ? (info.isUnknown ? `${f.name}` : `${f.name} Rising`) : (info.isUnknown ? `ราศี${f.name}` : `ลัคนา${f.name}`);
         const ts = fitFont(ctx, title, 400, DISPLAY, 124, 940);
         ctx.font = `400 40px ${SANS}`;
         const sumLines = thaiWrap(ctx, f.summary, 900).slice(0, 3);
