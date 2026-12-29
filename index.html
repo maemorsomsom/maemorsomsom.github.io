@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="คำนวณลัคนาและราศีเกิดฟรี ทั้งระบบโหราศาสตร์ไทย (นิรายนะ) และสากล (สายนะ) พร้อมองศา เลือกได้ครบ 77 จังหวัด อำเภอ และโรงพยาบาล — แม่หมอส้มส้ม ดูดวงกับ AI">
+  <meta name="description" content="คำนวณลัคนาและราศีเกิดฟรี ทั้งระบบโหราศาสตร์ไทย (สุริยยาตร์) และสากล (สายนะ) พร้อมองศา เลือกได้ครบ 77 จังหวัด อำเภอ และโรงพยาบาล — แม่หมอส้มส้ม ดูดวงกับ AI">
   <meta property="og:type" content="website">
   <meta property="og:title" content="คำนวณลัคนา & ราศีเกิด ฟรี — แม่หมอส้มส้ม ดูดวงกับ AI">
   <meta property="og:description" content="รู้ลัคนาและราศีเกิดของคุณ ทั้งแบบไทยและสากล ใช้ฟรี ไม่ต้องสมัครสมาชิก">
@@ -254,7 +254,7 @@
       </h1>
       <p class="text-violet-100/80 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
         โปรแกรมคำนวณ <span class="text-orangeSoft font-medium">ลัคนา (Ascendant)</span> และ <span class="text-orangeSoft font-medium">ราศีเกิด</span><br class="hidden sm:inline">
-        เทียบครบทั้งระบบโหราศาสตร์ไทย (นิรายนะ) และสากล (Tropical)
+        เทียบครบทั้งระบบโหราศาสตร์ไทย (สุริยยาตร์) และสากล (Tropical)
       </p>
       <div id="statsBar" class="stats-bar hidden" aria-live="polite">
         <div class="stat-chip"><span class="stat-ico">👀</span><span class="stat-num" id="statViews">0</span><span class="stat-lbl">ครั้งที่เข้าชม</span></div>
@@ -425,7 +425,7 @@
       <div class="bg-gradient-to-b from-inkLight/90 to-inkCard rounded-3xl p-6 sm:p-8 brand-border brand-glow relative overflow-hidden">
         <div class="absolute top-3 right-4 text-orangeMain/40 text-2xl select-none">✦</div>
         <div class="text-center">
-          <span id="primaryBadge" class="inline-block px-3.5 py-1 rounded-full bg-inkDeep/90 border border-orangeMain/40 text-orangeSoft text-xs font-medium tracking-wider mb-3">ลัคนาโหราศาสตร์ไทย (นิรายนะ / Lahiri)</span>
+          <span id="primaryBadge" class="inline-block px-3.5 py-1 rounded-full bg-inkDeep/90 border border-orangeMain/40 text-orangeSoft text-xs font-medium tracking-wider mb-3">ลัคนาโหราศาสตร์ไทย (สุริยยาตร์)</span>
           <div class="my-2 flex flex-col items-center justify-center">
             <div id="mainSignIcon" class="w-20 h-20 rounded-full bg-inkDeep brand-border flex items-center justify-center text-4xl sm:text-5xl shadow-inner mb-3 text-orangeSoft">♈</div>
             <h2 id="mainSignTitle" class="font-serif text-3xl sm:text-4xl font-bold brand-gradient-text leading-snug">ลัคนา</h2>
@@ -516,7 +516,7 @@
       </div>
 
       <details class="bg-inkDeep/80 rounded-2xl brand-border px-5 py-3.5 text-xs text-violet-100/80">
-        <summary class="cursor-pointer font-medium text-orangeSoft/90 hover:text-orangeSoft select-none">🔭 ดูข้อมูลทางดาราศาสตร์ (Julian Day / Sidereal Time / Lahiri Ayanamsa)</summary>
+        <summary class="cursor-pointer font-medium text-orangeSoft/90 hover:text-orangeSoft select-none">🔭 ดูข้อมูลทางดาราศาสตร์ (Julian Day / Sidereal Time / สุริยยาตร์)</summary>
         <div id="astroTechDetails" class="mt-3 pt-3 border-t border-orangeMain/20 space-y-1.5 font-mono text-[11px] sm:text-xs"></div>
       </details>
     </section>
@@ -534,7 +534,7 @@
     </section>
 
     <footer class="mt-10 pt-6 border-t border-orangeMain/20 text-center text-xs text-violet-200/60 space-y-2">
-      <p>คำนวณด้วยสูตรดาราศาสตร์ทรงกลม (Meeus) และระบบนิรายนะ Lahiri Ayanamsa</p>
+      <p>ระบบไทยคำนวณแบบสุริยยาตร์ ลัคนาอันโตนาทีสามัญ ระบบสากลคำนวณด้วยสูตรดาราศาสตร์ (Meeus)</p>
       <p>🐾 พัฒนาสำหรับช่อง <span class="text-orangeSoft font-medium">Mystic Orange Cat • แม่หมอส้มส้ม ดูดวงกับ AI</span></p>
     </footer>
   </div>
@@ -1103,6 +1103,37 @@
     // =========================================================================
     // 3. ASTRONOMICAL ENGINE (Meeus + Lahiri Ayanamsa)
     // =========================================================================
+    /* ระบบไทย: สุริยยาตร์ แกนเดียวกับหน้า /duang/ */
+/* แกนคำนวณโหราศาสตร์ไทย: คัมภีร์สุริยยาตร์ (อาทิตย์ จันทร์ ราหู เกตุ) และมานัตต์ (ดาวอื่น) ลัคนาอันโตนาทีสามัญ
+   ค่าคงที่และลำดับการปัดเศษตรวจทานกับโครงการ suriyayatra (Apache-2.0, Lucifer-911GT) หน่วยภายในเป็นลิปดา นาฬิกา UTC+06:42 */
+const TH=(()=>{const F=21600,H0=1954167,fl=Math.floor,mod=(a,b)=>((a%b)+b)%b
+const at=ms=>{const t=fl(ms/6e4)+402,d=fl(t/1440);return{h:d+2440588-H0,m:t-d*1440}}
+const Kof=t=>800*(t.h-1)-373+fl(t.m*800/1440)
+const meanSun=K=>{const k=mod(K,292207),s=fl(k/24350),r=k-s*24350,d=fl(r/811);return(s*30+d)*60+fl((r-d*811)/14)-3}
+const quad=x=>{const a=mod(x,F),q=fl(a/5400);return{arc:[a,10800-a,a-10800,F-a][q],dir:q<2?-1:1,co:q===0||q===3?1:-1}}
+const eq=(arc,T)=>{const i=fl(arc/900);return i>=6?T[6]:T[i]+fl((arc-i*900)*(T[i+1]-T[i])/900)}
+const SUN=[0,35,67,94,116,129,134],MOON=[0,77,148,209,256,286,296],SH=[0,244,427,488]
+const sh=arc=>{const i=fl(arc/1800);return i>=3?488:SH[i]+(arc-i*1800)*(SH[i+1]-SH[i])/1800}
+const acc=K=>(fl(K/292207)-610)*F+meanSun(K)-23
+function sun(t){const M=meanSun(Kof(t)),q=quad(M-4800);return mod(M+q.dir*eq(q.arc,SUN),F)}
+function moon(t){const h=t.h-1,n=mod(h*703+650+fl(t.m*703/1440),20760),d=fl(n/692),a=n-d*692,M=d*720+a+fl(a/25)-40+meanSun(Kof(t)),u=mod(h-621,3232),ap=fl((u*1440+t.m)*F/(3232*1440))+2,q=quad(M-ap);return mod(M+q.dir*eq(q.arc,MOON),F)}
+/* มนทะแล้วศีฆระ */
+function two(base,apo,div,vs,next){const p=quad(base-apo),n1=fl(sh(p.arc)*60),d1=div+fl(fl(sh(5400-p.arc)+.5)/2)*p.co,f=base+fl(n1*60/d1)*p.dir,s=quad(mod(f,F)-vs),n2=fl(sh(s.arc)*60),d2=fl(fl(n2/60+.5)/3)+next(d1)+fl(sh(5400-s.arc)+.5)*s.co;return mod(f+fl(n2*60/d2)*s.dir,F)}
+const OUT={ma:[S=>fl(S/2)+fl(S*16/505)+5420,7620,2700,d=>fl(d*4/15)],ju:[S=>fl(S/12)+fl(S/1032)+14297,10320,5520,d=>fl(d*3/7)],sa:[S=>fl(S/30)+fl(S*6/10000)+11944,14820,3780,d=>fl(d*7/6)],ur:[S=>fl(S/84)+fl(S/7224)+16277,7440,38640,d=>fl(d*3/7)]}
+const INN={me:[S=>fl(S*7/46)+S*4+10642,13200,6000,1260],ve:[S=>fl(S*5/3)-fl(S*10/243)+10944,4800,19200,660]}
+function lip(p,ms){const t=typeof ms==='number'?at(ms):ms;if(p==='su')return sun(t);if(p==='mo')return moon(t)
+ if(p==='ke'){const c=mod(t.h-345,679);return mod(F-fl((c*1440+t.m)*F/(679*1440)),F)}
+ const K=Kof(t),S=acc(K);if(p==='ra')return mod(15150-fl(S/20)-fl(S/265),F)
+ const r=mod(meanSun(K)-23,F),o=OUT[p];if(o)return two(mod(o[0](S),F),o[1],o[2],r,o[3]);const i=INN[p];return two(r,i[1],i[2],mod(i[0](S),F),()=>i[3])}
+const lon=(p,ms)=>lip(p,+ms)/60
+/* เวลาอาทิตย์ขึ้นจริงของสถานที่ (ขอบบน -0.833 องศา) คืนค่า ms ก่อนหน้าเวลาเกิดที่ใกล้ที่สุด */
+function rise(ms,la,lo){const D=864e5,R=Math.PI/180;const one=day=>{let t=day*D+(6-lo/15)*36e5;for(let i=0;i<4;i++){const n=t/D-10957.5,g=(357.529+.98560028*n)*R,q=280.459+.98564736*n,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*n)*R,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R,dec=Math.asin(Math.sin(e)*Math.sin(L)),E=mod(q-ra+180,360)-180,H=Math.acos((Math.sin(-.833*R)-Math.sin(la*R)*Math.sin(dec))/(Math.cos(la*R)*Math.cos(dec)))/R;t=day*D+(12-H/15-lo/15-E/15)*36e5}return t}
+ const d=fl((ms+lo/15*36e5)/D);const t=one(d);return ms>=t?t:one(d-1)}
+/* อันโตนาทีสามัญ นาทีต่อราศี เมษถึงมีน รวม 1440 */
+const ANTO=[5,4,3,5,6,7,7,6,5,3,4,5].map(x=>x*24)
+function ascFrom(s,min){let i=fl(s/1800),x=s-i*1800,t=mod(min,1440),left=(1800-x)/1800*ANTO[i];while(t>=left){t-=left;i=(i+1)%12;x=0;left=ANTO[i]}return mod(fl(i*1800+x+t/ANTO[i]*1800),F)}
+function asc(ms,la,lo){ms=+ms;const r=rise(ms,la,lo);return ascFrom(sun(at(ms)),(ms-r)/6e4)/60}
+return{lon,asc,at,lip,rise,ascFrom,sun}})()
     const AstroEngine = {
       deg2rad: (d) => d * Math.PI / 180,
       rad2deg: (r) => r * 180 / Math.PI,
@@ -1168,7 +1199,7 @@
         const asc = this.getTropicalAscendant(jd, lat, lon);
         const sid = (x) => this.normalize360(x - ayanamsa);
         const ascAt = (offsetMin) => sid(this.getTropicalAscendant(jd + offsetMin / 1440, lat, lon).ascDeg);
-        return {
+        const out = {
           jd, ayanamsa, gmst: asc.gmst, lst: asc.lst,
           tropicalSun: this.parseZodiacPosition(tropSun),
           siderealSun: this.parseZodiacPosition(sid(tropSun)),
@@ -1177,6 +1208,15 @@
           siderealAscMinus15: this.parseZodiacPosition(ascAt(-15)),
           siderealAscPlus15: this.parseZodiacPosition(ascAt(15))
         };
+        if (LANG !== 'en') { // หน้าไทยใช้สุริยยาตร์ ตัดเศษลิปดาแบบเดียวกับหน้า /duang/
+          const ms = Date.UTC(yearCE, month - 1, day, hourLocal, minuteLocal) - utcOffset * 36e5;
+          const cut = (x) => this.parseZodiacPosition(Math.floor(x * 60 + 1e-6) / 60);
+          const thAsc = (m) => cut(TH.asc(ms + m * 6e4, lat, lon));
+          out.siderealSun = cut(TH.lon('su', ms));
+          out.siderealAsc = thAsc(0); out.siderealAscMinus15 = thAsc(-15); out.siderealAscPlus15 = thAsc(15);
+          out.sunrise = new Date(TH.rise(ms, lat, lon) + 7 * 36e5).toISOString().slice(11, 16);
+        }
+        return out;
       }
     };
 
@@ -1795,7 +1835,7 @@
           share = `🔮 ผลเช็กดวงจากเว็บแม่หมอส้มส้ม (Mystic Orange Cat)\n• เกิดวันที่ ${day} ${THAI_MONTHS[month - 1]} ${yearBE} (ไม่ทราบเวลาเกิด)\n• ราศีไทย: ราศี${res.siderealSun.name} | ราศีสากล: ราศี${res.tropicalSun.name}`;
         } else {
           focus = res.siderealAsc.sign;
-          $('primaryBadge').textContent = "ลัคนาโหราศาสตร์ไทย (นิรายนะ / Lahiri)";
+          $('primaryBadge').textContent = "ลัคนาโหราศาสตร์ไทย (สุริยยาตร์)";
           $('mainSignIcon').textContent = focus.symbol;
           $('mainSignTitle').textContent = `ลัคนา${focus.name}`;
           $('mainSignDegree').textContent = `องศาที่ ${res.siderealAsc.formattedDeg} (${focus.element})`;
@@ -1881,7 +1921,7 @@
           `• เวลาสากล (UT): ${ut.getUTCDate()}/${ut.getUTCMonth() + 1}/${ut.getUTCFullYear()} ${pad(ut.getUTCHours())}:${pad(ut.getUTCMinutes())} UTC`,
           `• Julian Day (JD): ${res.jd.toFixed(6)}`,
           `• Local Sidereal Time: ${res.lst.toFixed(4)}° | GMST: ${res.gmst.toFixed(4)}°`,
-          `• Lahiri Ayanamsa: ${res.ayanamsa.toFixed(4)}°`,
+          `• ระบบไทย: สุริยยาตร์ ลัคนาอันโตนาทีสามัญ${isUnknown || !res.sunrise ? '' : ' อาทิตย์ขึ้น ' + res.sunrise + ' น.'}`,
           `• สถานที่เกิด: ${loc.shortLabel} (${loc.lat.toFixed(4)}°N, ${loc.lon.toFixed(4)}°E)`
         ].forEach(line => { const d = document.createElement('div'); d.textContent = line; tech.appendChild(d); });
 
