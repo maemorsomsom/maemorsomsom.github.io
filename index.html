@@ -1981,6 +1981,11 @@ return{lon,asc,at,lip,rise,ascFrom,sun}})()
           $('wpResult').classList.remove('hidden');
         }
         if (EN) renderEnglish(res, isUnknown, loc, day, month, yearCE, hour, minute, utcOff, ut);
+        if (!EN) { // ให้แมวแซวตามลัคนาและวันเกิด อยู่ในหน้านี้เท่านั้น ไม่ส่งไปไหน
+          let sd = new Date(yearCE, month - 1, day).getDay();
+          if (!isUnknown) { if (hour < 6) sd = sd === 4 ? 7 : (sd + 6) % 7; else if (sd === 3 && hour >= 18) sd = 7; }
+          document.dispatchEvent(new CustomEvent('somread', { detail: { l: isUnknown ? null : 'เมษ พฤษภ เมถุน กรกฎ สิงห์ กันย์ ตุลย์ พิจิก ธนู มังกร กุมภ์ มีน'.split(' ').indexOf(focus.name), d: sd } }));
+        }
         sendStat('logCalc', (EN ? '[EN] ' : '') + (isUnknown ? `ราศี${focus.name} (ไม่ทราบเวลาเกิด)` : `ลัคนา${focus.name}`));
 
         const rs = $('resultSection');
