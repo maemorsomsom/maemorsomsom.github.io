@@ -533,6 +533,30 @@
       <div id="socialLinks" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
     </section>
 
+    <!-- กล่องสนับสนุนด้วยดาวใน Facebook -->
+    <style>
+      .sp { display:grid; gap:1rem; justify-items:center; text-align:center; margin:2rem 0 0; padding:1.5rem 1.25rem; border-radius:1.75rem; background:#2b0f57; box-shadow:0 0 0 2px #ffd98a; color:#fff; }
+      .sp-pic { position:relative; width:8rem; height:8rem; } .sp-pic img { width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:50% 30%; box-shadow:0 0 0 4px #ffd257; }
+      .sp-pic i { position:absolute; right:-.6rem; bottom:-.4rem; width:3.2rem; height:3.2rem; border-radius:50%; display:grid; place-items:center; background:#ffd257; color:#6b2fa0; font:700 1.9rem/1 sans-serif; animation:spt 2.4s ease-in-out infinite; }
+      @keyframes spt { 50% { transform:scale(1.16) rotate(14deg); } }
+      .sp h2 { font-family:'Chonburi','Noto Serif Thai',serif; font-size:1.6rem; line-height:1.4; color:#ffd98a; margin:0 0 .3rem; }
+      .sp p { font-size:.95rem; line-height:1.7; margin:0; } .sp .sp-how { color:#e9dcff; margin-top:.4rem; } .sp .sp-sm { font-size:.82rem; color:#d9c9f3; margin-top:.7rem; }
+      .sp-go { display:inline-block; margin-top:.9rem; padding:.8rem 1.5rem; border-radius:99px; background:#ffd257; color:#2a1a08; font-weight:700; font-size:1.05rem; text-decoration:none; } .sp-go:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+      @media (min-width:640px) { .sp { grid-template-columns:auto 1fr; text-align:left; gap:1.75rem; padding:1.75rem 2rem; } }
+      @media (prefers-reduced-motion:reduce) { .sp-pic i { animation:none; } }
+      html[lang="en"] .sp { display:none; }
+    </style>
+    <section id="starPromo" class="sp" aria-labelledby="spH">
+      <div class="sp-pic"><img src="/duang/som.webp" alt="" width="760" height="729" loading="lazy"><i aria-hidden="true">★</i></div>
+      <div>
+        <h2 id="spH">สนับสนุนแม่หมอส้มส้ม</h2>
+        <p>ถ้าเว็บนี้เป็นประโยชน์กับคุณ ส่งดาวใน Facebook เป็นค่าขนมให้ส้มส้มได้นะคะ</p>
+        <p class="sp-how">เปิดคลิปหรือโพสต์ในเพจที่มีปุ่มส่งดาว <span style="white-space:nowrap">แตะรูปดาว</span> แล้วเลือกจำนวนที่อยากส่ง</p>
+        <a class="sp-go" href="https://www.facebook.com/profile.php?id=61596939114087" target="_blank" rel="noopener noreferrer">★ ไปส่งดาวที่เพจ</a>
+        <p class="sp-sm">ดาวเป็นของขวัญที่ซื้อผ่าน Facebook ไม่ส่งก็ดูดวงได้ครบเหมือนเดิม</p>
+      </div>
+    </section>
+
     <footer class="mt-10 pt-6 border-t border-orangeMain/20 text-center text-xs text-violet-200/60 space-y-2">
       <p>ระบบไทยคำนวณแบบสุริยยาตร์ ลัคนาอันโตนาทีสามัญ ระบบสากลคำนวณด้วยสูตรดาราศาสตร์ (Meeus)</p>
       <p>🐾 พัฒนาสำหรับช่อง <span class="text-orangeSoft font-medium">Mystic Orange Cat • แม่หมอส้มส้ม ดูดวงกับ AI</span></p>
