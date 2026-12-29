@@ -147,7 +147,7 @@ const OLD_DAY = {sun:[1],mon:[2],tue:[3],wed:[4,8],thu:[5],fri:[6],sat:[7]};
 /* ภาพชุดเดิม 7 วัน ใช้ข้อความเดิม */
 const items = DAYS.map(d=>({code:d.id, name:d.name, cats:['som','day'], tag:'สีประจำ'+d.name, mean:d.text, fit:'', days:OLD_DAY[d.id], clash:0,
   thumb:`img/${d.id}_thumb.jpg`, full:`img/${d.id}.jpg`, ok:true}))
-  .concat(WALLS.map(w=>({...w, thumb:`img/${w.code}_thumb.jpg`, full:`img/${w.code}.jpg`, ok:false})));
+  .concat(WALLS.map(w=>({...w, thumb:`img/${w.code}_thumb.jpg`, full:`img/${w.code}.jpg`, ok:!!w.ready})));
 
 const catBox = document.getElementById('cats'), daySel = document.getElementById('bday'), countEl = document.getElementById('count');
 let cat = 'all';
