@@ -159,10 +159,12 @@
   details.src .item b{color:var(--gold2); font-weight:600}
   details.src .item a{color:#ffd9a0; word-break:break-all}
   details.src .item div{color:var(--muted)}
+.homebtn,.homefl{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 17px;border-radius:99px;background:#2b0f57;color:#ffd98a;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none;box-shadow:0 0 0 1.5px #ffd98a}.homebtn:hover,.homefl:hover{background:#4a1b8a}.homebtn:focus-visible,.homefl:focus-visible{outline:3px solid #fff;outline-offset:3px}.homefl{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 0 0 1.5px #ffd98a,0 4px 18px #0008}.homefl[hidden]{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div style="text-align:left;margin:0 0 14px"><a class="homebtn" href="/">🏠 หน้าหลัก</a></div>
   <header>
     <span class="brand-chip">🐾 MYSTIC ORANGE CAT • แม่หมอส้มส้ม ดูดวงกับ AI</span>
     <div class="hero-emoji" aria-hidden="true">🧧🐐</div>
@@ -500,5 +502,7 @@
     if (dSel.value && mSel.value && ySel.value) $('f').requestSubmit ? $('f').requestSubmit() : $('f').dispatchEvent(new Event('submit')); }
 })();
 </script>
+<a class="homefl" id="homefl" href="/" hidden>🏠 หน้าหลัก</a><script>addEventListener("scroll",function(){document.getElementById("homefl").hidden=scrollY<360},{passive:true})</script>
+<script src="/cat.js" defer></script>
 </body>
 </html>
