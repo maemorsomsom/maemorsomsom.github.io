@@ -263,10 +263,30 @@
       </div>
     </header>
 
-    <a id="duangPromo" class="wp-promo" href="/duang/">
-      <span aria-hidden="true" style="font-size:2rem;line-height:1;flex-shrink:0">🔮</span>
-      <span><span class="wp-t1">ดูดวงละเอียดฟรี</span><span class="wp-t2">ผูกดวงแบบไทย ดาวจรตลอดปี สีมงคลและทำบุญเฉพาะดวงคุณ</span></span>
-      <span class="wp-go">ดูเลย</span>
+    <!-- การ์ดเด่น: ดูดวงละเอียดฟรี -->
+    <style>
+      .dg { position:relative; display:block; overflow:hidden; margin:0 0 1.75rem; border-radius:1.75rem; text-decoration:none; color:#2a1250;
+        background:linear-gradient(160deg,#FFF6DE 0%,#FFE1A0 55%,#F6B73C 100%); border:2px solid #FFE9B8; box-shadow:0 0 0 4px rgba(246,183,60,.28),0 18px 50px -8px rgba(255,200,90,.6); transition:transform .2s; }
+      .dg:hover { transform:translateY(-3px); } .dg:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+      .dg-in { display:grid; grid-template-columns:42% 1fr; align-items:stretch; }
+      .dg-pic { position:relative; min-height:230px; overflow:hidden; } .dg-pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+      .dg-tx { padding:1.1rem 1.1rem .4rem; }
+      .dg-tag { display:inline-block; background:#6B2FA0; color:#fff; font-size:.78rem; font-weight:600; border-radius:99px; padding:.2rem .8rem; }
+      .dg-h { display:block; font-family:'Chonburi','Noto Serif Thai',serif; font-size:clamp(1.65rem,7.4vw,2.6rem); line-height:1.35; margin:.35rem 0 .3rem; color:#4a1b8a; }
+      .dg-p { display:block; font-size:.92rem; line-height:1.65; color:#3a2358; }
+      .dg-go { display:block; margin:.9rem 1.1rem 1.1rem; padding:.95rem 1rem; border-radius:1rem; text-align:center; font-weight:700; font-size:1.12rem; color:#fff; background:linear-gradient(135deg,#7B3FC4,#4a1b8a); box-shadow:0 8px 22px -6px rgba(74,27,138,.8); }
+      .dg::after { content:""; position:absolute; top:-20%; bottom:-20%; left:-40%; width:26%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent); transform:rotate(14deg); animation:dgs 5s ease-in-out infinite; pointer-events:none; }
+      @keyframes dgs { 0%,60% { left:-40%; } 100% { left:130%; } }
+      @media (prefers-reduced-motion:reduce) { .dg::after { display:none; } .dg { transition:none; } }
+      @media (max-width:380px) { .dg-in { grid-template-columns:36% 1fr; } .dg-tx { padding:.9rem .9rem .2rem; } }
+      html[lang="en"] .dg { display:none; }
+    </style>
+    <a id="duangPromo" class="dg" href="/duang/">
+      <span class="dg-in">
+        <span class="dg-pic"><img src="/duang/som.webp" alt="" width="760" height="729"></span>
+        <span class="dg-tx"><span class="dg-tag">ใหม่ · ดูฟรี</span><span class="dg-h">ดูดวงไทย ละเอียด</span><span class="dg-p">งาน เงิน ความรัก ดาวจรตลอดปี วันเด่นของคุณ สีมงคล และการทำบุญเฉพาะดวง</span></span>
+      </span>
+      <span class="dg-go">ผูกดวงของฉันเลย</span>
     </a>
 
     <a id="wpPromo" class="wp-promo" href="/wallpaper/">
