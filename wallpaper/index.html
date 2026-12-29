@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>วอลเปเปอร์สีประจำวันเกิด | แม่หมอส้มส้ม ดูดวงกับ AI</title>
-<meta name="description" content="แจกฟรี วอลเปเปอร์มือถือสีประจำวันเกิดทั้ง 7 วัน จากแม่หมอส้มส้ม ดูดวงกับ AI">
-<meta property="og:title" content="แจกฟรี! วอลเปเปอร์สีประจำวันเกิด จากแม่หมอส้มส้ม">
-<meta property="og:description" content="เลือกวันเกิดของคุณ แล้วกดโหลดไปตั้งหน้าจอได้เลย">
+<title>วอลเปเปอร์มงคล เลือกตามวันเกิดและเรื่องที่อยากเสริม | แม่หมอส้มส้ม ดูดวงกับ AI</title>
+<meta name="description" content="แจกฟรี วอลเปเปอร์มงคลสำหรับมือถือ เลือกตามวันเกิด ลัคนา หรือเรื่องที่อยากเสริม พร้อมความหมายทุกภาพ">
+<meta property="og:title" content="แจกฟรี! วอลเปเปอร์มงคล จากแม่หมอส้มส้ม">
+<meta property="og:description" content="เลือกเรื่องที่อยากเสริม อ่านความหมาย แล้วกดโหลดไปตั้งหน้าจอได้เลย">
 <meta property="og:image" content="https://maemorsomsom.github.io/wallpaper/img/sun_thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,15 +66,29 @@
   .note{margin:28px auto 0; max-width:640px; text-align:center; color:var(--muted); font-size:13.5px; line-height:1.7}
   .links{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
   footer{margin-top:22px; text-align:center; color:var(--gold); font-size:14px}
+  .pick{display:flex; justify-content:center; align-items:center; gap:10px; margin:18px 0 0; flex-wrap:wrap}
+  .pick select{font:inherit; font-size:16px; color:var(--text); background:#221a44; border:1px solid var(--line); border-radius:12px; padding:9px 12px; min-height:44px}
+  .chips{margin-top:14px}
+  button.chip{min-height:44px}
+  .chip[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#2a1a00; border-color:var(--gold); font-weight:400}
+  .chip:focus-visible,.btn:focus-visible,.pick select:focus-visible{outline:3px solid #fff; outline-offset:2px}
+  .count{color:var(--muted); font-size:14px; margin:8px 0 0}
+  .tagline{color:var(--gold2); font-size:14.5px; line-height:1.45; margin:0; font-weight:400}
+  .fit{font-size:13px; color:var(--text); line-height:1.5; margin:0}
+  .warn{font-size:12.5px; color:#ffd0a8; line-height:1.5; margin:0}
+  .none{grid-column:1/-1; text-align:center; color:var(--muted); padding:30px 10px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand">✦ แม่หมอส้มส้ม • ดูดวงกับ AI ✦</div>
-    <h1>วอลเปเปอร์สีประจำวันเกิด</h1>
-    <p class="sub">แจกฟรีทั้ง 7 วันค่ะ เลือกวันเกิดของคุณ แล้วกดโหลดไปตั้งเป็นหน้าจอมือถือได้เลย ขนาดพอดีจอ 1080×1920</p>
-    <nav class="chips" aria-label="เลือกวันเกิด"></nav>
+    <h1>วอลเปเปอร์มงคล</h1>
+    <p class="sub">แจกฟรีทุกภาพค่ะ เลือกเรื่องที่อยากเสริม อ่านว่าภาพนั้นมูเรื่องอะไร แล้วโหลดไปตั้งหน้าจอได้เลย</p>
+    <div class="pick"><label for="bday">เกิดวันไหนคะ</label>
+      <select id="bday"><option value="0">ดูทุกวัน</option></select></div>
+    <nav class="chips" id="cats" aria-label="เลือกเรื่องที่อยากเสริม"></nav>
+    <p class="count" id="count" aria-live="polite"></p>
   </header>
 
   <div class="tip">📱 ถ้ากดแล้วรูปเปิดขึ้นมาแทนการดาวน์โหลด (มักเจอใน iPhone หรือตอนเปิดผ่านแอป Facebook, YouTube, TikTok)
@@ -82,7 +96,7 @@
 
   <main class="grid" id="grid"></main>
 
-  <p class="note">สีและสัญลักษณ์ในภาพออกแบบตามสีประจำวันเกิดและความหมายมงคลตามความเชื่อ
+  <p class="note">สีและสัญลักษณ์ในภาพออกแบบตามความหมายมงคลและหลักทักษา เป็นความเชื่อส่วนบุคคล ไม่ได้รับประกันผล
     เพื่อเป็นกำลังใจทุกครั้งที่เปิดมือถือนะคะ 💛<br>
     ภาพออกแบบด้วย AI • ใช้ส่วนตัวได้ฟรี ไม่อนุญาตให้นำไปขายต่อหรือแจกจ่ายในนามอื่น</p>
 
@@ -95,6 +109,7 @@
   <footer>ด้วยรักและความปรารถนาดี จากแม่หมอส้มส้ม 🐱✨</footer>
 </div>
 
+<script src="data.js"></script>
 <script>
 /* ===== ใส่ลิงก์ตัวนับยอดดาวน์โหลด (Google Apps Script Web App) ตรงนี้ =====
    ถ้ายังว่างอยู่ หน้าเว็บยังใช้งานได้ปกติ แค่ยังไม่นับยอด */
@@ -111,7 +126,6 @@ const DAYS = [
 ];
 
 const grid = document.getElementById('grid');
-const chips = document.querySelector('.chips');
 
 function counted(id){ try{ return localStorage.getItem('wp_'+id)==='1'; }catch(e){ return false; } }
 function markCounted(id){ try{ localStorage.setItem('wp_'+id,'1'); }catch(e){} }
@@ -124,19 +138,57 @@ function hit(id){
   catch(e){ new Image().src = url; }
 }
 
-DAYS.forEach(d=>{
-  chips.insertAdjacentHTML('beforeend',
-    `<a class="chip" href="#${d.id}"><i style="background:${d.color}"></i>${d.name.replace('วัน','')}</a>`);
-  grid.insertAdjacentHTML('beforeend', `
-    <article class="card" id="${d.id}">
-      <img src="img/${d.id}_thumb.jpg" alt="วอลเปเปอร์แม่หมอแมวส้ม สีประจำ${d.name}" loading="lazy" width="540" height="960">
+const DAY_NAMES = {1:'อาทิตย์',2:'จันทร์',3:'อังคาร',4:'พุธ กลางวัน',8:'พุธ กลางคืน',5:'พฤหัสบดี',6:'ศุกร์',7:'เสาร์'};
+const DAY_ORDER = [1,2,3,4,8,5,6,7];
+const CATS = [['all','ทั้งหมด'],['day','ตามวันเกิด'],['lagna','ตามลัคนา'],['money','เรียกทรัพย์'],['work','การงาน'],
+  ['love','ความรัก'],['protect','คุ้มครอง'],['mind','ปัญญา กำลังใจ'],['god','องค์เทพ'],['som','แม่หมอส้มส้ม']];
+const OLD_DAY = {sun:[1],mon:[2],tue:[3],wed:[4,8],thu:[5],fri:[6],sat:[7]};
+
+/* ภาพชุดเดิม 7 วัน ใช้ข้อความเดิม */
+const items = DAYS.map(d=>({code:d.id, name:d.name, cats:['som','day'], tag:'สีประจำ'+d.name, mean:d.text, fit:'', days:OLD_DAY[d.id], clash:0,
+  thumb:`img/${d.id}_thumb.jpg`, full:`img/${d.id}.jpg`, ok:true}))
+  .concat(WALLS.map(w=>({...w, thumb:`img/${w.code}_thumb.jpg`, full:`img/${w.code}.jpg`, ok:false})));
+
+const catBox = document.getElementById('cats'), daySel = document.getElementById('bday'), countEl = document.getElementById('count');
+let cat = 'all';
+DAY_ORDER.forEach(n=>daySel.add(new Option('วัน'+DAY_NAMES[n], n)));
+
+items.forEach(d=>{
+  const el = document.createElement('article');
+  el.className = 'card'; el.id = d.code; el.hidden = true;
+  el.innerHTML = `
+      <img alt="วอลเปเปอร์ ${d.name}" loading="lazy" width="540" height="960">
       <div class="body">
-        <div class="day"><i style="background:${d.color};color:${d.color}"></i>${d.name}</div>
-        <p class="meaning">${d.text}</p>
-        <a class="btn" href="img/${d.id}.jpg" download="วอลเปเปอร์${d.name}_แม่หมอส้มส้ม.jpg" data-id="${d.id}">⬇ ดาวน์โหลด</a>
-      </div>
-    </article>`);
+        <div class="day">${d.name}</div>
+        <p class="tagline">เสริม: ${d.tag}</p>
+        <p class="meaning">${d.mean}</p>
+        ${d.fit?`<p class="fit">เหมาะกับ: ${d.fit}</p>`:''}
+        ${d.clash?`<p class="warn">สีหลักเป็นสีกาลกิณีของคนเกิดวัน${DAY_NAMES[d.clash]}</p>`:''}
+        <a class="btn" href="${d.full}" download="วอลเปเปอร์_${d.name.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9]+/g,'_')}_แม่หมอส้มส้ม.jpg" data-id="${d.code}">⬇ ดาวน์โหลด</a>
+      </div>`;
+  d.el = el;
 });
+
+function draw(){
+  const day = +daySel.value;
+  const ready = items.filter(d=>d.ok);
+  /* เลือกวันเกิดแล้ว: ซ่อนภาพของวันอื่นและภาพที่สีเป็นกาลกิณี แล้วเอาภาพของวันนั้นขึ้นก่อน */
+  const list = ready.filter(d=>(cat==='all'||d.cats.includes(cat)) &&
+      (!day || (d.days.length ? d.days.includes(day) : d.clash!==day)));
+  if(day) list.sort((a,b)=>b.days.length-a.days.length);
+  grid.replaceChildren(...list.map(d=>{ const im=d.el.querySelector('img'); if(!im.src) im.src=d.thumb; d.el.hidden=false; return d.el; }));
+  if(!list.length) grid.innerHTML = '<p class="none">ยังไม่มีภาพในหมวดนี้ ลองเลือกหมวดอื่นนะคะ</p>';
+  countEl.textContent = `มี ${list.length} ภาพให้เลือก`;
+  catBox.innerHTML = CATS.filter(([k])=>k==='all'||ready.some(d=>d.cats.includes(k)))
+    .map(([k,n])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===cat}">${n}</button>`).join('');
+}
+catBox.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; cat=b.dataset.k; draw(); catBox.querySelector(`[data-k=${cat}]`).focus(); });
+daySel.addEventListener('change', draw);
+draw();
+
+/* เช็กว่าภาพใหม่ภาพไหนอัปโหลดแล้ว ภาพที่ยังไม่มีจะไม่แสดง */
+Promise.all(items.filter(d=>!d.ok).map(d=>fetch(d.thumb,{method:'HEAD'}).then(r=>{ d.ok=r.ok; }).catch(()=>{})))
+  .then(()=>{ draw(); if(location.hash){ const t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); } });
 
 grid.addEventListener('click', e=>{
   const b = e.target.closest('.btn'); if(!b) return;
